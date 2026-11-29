@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٤ تريكة في Chrome DevTools | ميسرة حامد</title>
+<meta name="description" content="الـ٤ اللي في الريل و١٠ كمان، واختصارات DevTools، وكل طرق السكرين شوت في Chrome.">
+<meta property="og:title" content="١٤ تريكة في Chrome DevTools">
+<meta property="og:description" content="الـ٤ اللي في الريل و١٠ كمان، واختصارات DevTools، وكل طرق السكرين شوت في Chrome.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0d0b;--card:#121815;--line:#1f2a24;--text:#eef5f0;--muted:#93a39a;--green:#22c55e;--green2:#4ade80}
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:hidden}
+main,p,li,h1,h2{overflow-wrap:anywhere}
+a.url{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+body{font-family:"Alexandria",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;
+  background-image:radial-gradient(700px 400px at 80% -10%,rgba(34,197,94,.14),transparent 70%)}
+a{color:var(--green2)}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:860px;margin:0 auto;padding:18px 20px;border-bottom:1px solid var(--line)}
+.top a{text-decoration:none;color:var(--text);font-weight:600}
+.top .back{color:var(--muted);font-size:15px}
+main{max-width:860px;margin:0 auto;padding:30px 20px 70px}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.3;font-weight:800;margin-bottom:14px}
+h2{font-size:24px;font-weight:800;margin:34px 0 12px;color:var(--green2)}
+p{margin:10px 0;color:#d7e2db}
+p.note{border-right:4px solid var(--green);background:var(--card);padding:12px 16px;border-radius:12px;color:var(--muted)}
+ol,ul{padding-right:24px;margin:10px 0}
+li{margin:8px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.92em;background:#1a221d;border:1px solid var(--line);padding:1px 7px;border-radius:7px;direction:ltr;unicode-bidi:isolate}
+.code{position:relative;margin:16px 0;border:1px solid var(--line);border-radius:16px;background:#0d120f;overflow:hidden}
+.code pre{padding:20px 18px 18px;overflow-x:auto;text-align:left}
+.code pre code{background:none;border:0;padding:0;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.copy{position:sticky;float:left;margin:10px;font:600 14px "Alexandria",sans-serif;color:#04150b;background:var(--green);border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+.copy.ok{background:var(--green2)}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0 20px}
+.grid{display:grid;gap:14px;margin-top:22px}
+.card{display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;transition:.2s}
+.card:hover{border-color:var(--green);transform:translateY(-2px)}
+.card .e{font-size:34px;width:58px;height:58px;display:grid;place-items:center;background:#1a221d;border-radius:16px;flex:none}
+.card b{display:block;font-size:19px}.card span{color:var(--muted);font-size:15px}
+.cta{margin-top:30px;text-align:center}
+.cta a{display:inline-block;background:var(--green);color:#04150b;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px}
+</style>
+</head>
+<body>
+<header class="top"><a href="../../">ميسرة حامد · Web Developer</a><a class="back" href="../../free/">🎁 كل الهدايا</a></header>
+<main>
+<h1>١٤ تريكة في Chrome DevTools محدش قالك عليها 🤯</h1>
+<p>من ريل <strong>«٤ تريكات في Chrome محدش قالك عليها»</strong> على إنستجرام:</p>
+<p>👉 <a class="url" href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">instagram.com/misarahamed.webdeveloper</a></p>
+<p>افتح الـDevTools بـ<strong>F12</strong> (أو <strong>Cmd + Option + I</strong> على الماك)، وجرّب معايا.</p>
+<hr>
+<h2>الـ٤ اللي في الريل</h2>
+<p><strong>١) عدّل أي كلمة في الصفحة كإنها Word</strong></p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>document.designMode = &quot;on&quot;</code></pre></div>
+<p>اكتبها في الـConsole، ودوس على أي نص في الصفحة وعدّله. ولما تخلص اكتب <code>document.designMode = "off"</code>.</p>
+<p>التعديل ده بيحصل <strong>في المتصفح بتاعك بس</strong>، ومحدش غيرك بيشوفه. ينفع تستخدمه علشان تجرّب نص أو عنوان قبل ما تغيّره في الكود.</p>
+<p><strong>٢) سكرين شوت لعنصر واحد بس</strong></p>
+<p>في تاب <strong>Elements</strong>، اعمل كليك يمين على العنصر واختار <strong>Capture node screenshot</strong>. هتنزلك صورة للعنصر ده لوحده بجودة عالية.</p>
+<p><strong>٣) الصفحة كلها في صورة واحدة</strong></p>
+<p>دوس <strong>Ctrl + Shift + P</strong> (أو <strong>Cmd + Shift + P</strong> على الماك)، واكتب <code>screenshot</code>، واختار <strong>Capture full size screenshot</strong>.</p>
+<p><strong>٤) <code>$0</code></strong></p>
+<p>اختار أي عنصر من Elements، واكتب <code>$0</code> في الـConsole، هيطلعلك العنصر ده جاهز. مثلًا:</p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>$0.style.outline = &quot;3px solid red&quot;</code></pre></div>
+<hr>
+<h2>🧩 ١٠ تريكات كمان</h2>
+<p><strong>٥) شوف كل حاجة باينة برا الشاشة</strong></p>
+<p>لو عندك سكرول أفقي ومش عارف السبب، الصق ده في الـConsole:</p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>document.querySelectorAll(&#x27;*&#x27;).forEach(el =&gt; el.style.outline = &#x27;1px solid red&#x27;)</code></pre></div>
+<p><strong>٦) جرّب الموبايل من غير موبايل</strong></p>
+<p><strong>Ctrl + Shift + M</strong> بيفتح وضع الموبايل. اختار iPhone أو Galaxy من فوق، وجرّب الـtouch.</p>
+<p><strong>٧) Dark mode من غير ما تغيّر السيستم</strong></p>
+<p><strong>Ctrl + Shift + P</strong> ← اكتب <code>dark</code> ← <strong>Emulate CSS prefers-color-scheme: dark</strong>.</p>
+<p><strong>٨) اختبر موقعك على نت بطيء</strong></p>
+<p>في تاب <strong>Network</strong> غيّر <strong>No throttling</strong> لـ<strong>Slow 4G</strong> أو <strong>3G</strong>، وشوف موقعك بيحمّل إزاي عند الناس اللي النت عندهم بطيء.</p>
+<p><strong>٩) كوبي لأي object من الـConsole</strong></p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>copy($0.outerHTML)
+copy(data)</code></pre></div>
+<p>اللي جوّه <code>copy()</code> بيتنسخ على الكليبورد على طول.</p>
+<p><strong>١٠) اعرف ألوان وخطوط أي موقع</strong></p>
+<p>في <strong>Elements</strong> ← تاب <strong>Computed</strong>، هتلاقي <code>font-family</code> و<code>color</code> المستخدمين فعلًا. ولو دوست على مربع أي لون، هيفتحلك الـcolor picker، وفيه قطارة تقدر تاخد بيها أي لون من الصفحة.</p>
+<p><strong>١١) <code>$$</code> بدل querySelectorAll</strong></p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>$$(&#x27;a&#x27;).length          // عدد اللينكات في الصفحة
+$$(&#x27;img&#x27;).map(i =&gt; i.src) // كل لينكات الصور</code></pre></div>
+<p><strong>١٢) خلّي العنصر في حالة hover على طول</strong></p>
+<p>في <strong>Elements</strong> دوس على <strong>:hov</strong> واختار <code>:hover</code>، علشان تعرف تعدّل الـCSS بتاع الـhover براحتك.</p>
+<p><strong>١٣) Break on… اعرف مين بيغيّر العنصر</strong></p>
+<p>كليك يمين على العنصر ← <strong>Break on</strong> ← <strong>attribute modifications</strong>. أول ما أي JavaScript يغيّره، الكود هيقف عند السطر المسؤول.</p>
+<p><strong>١٤) شوف الـCSS اللي مش مستخدم</strong></p>
+<p><strong>Ctrl + Shift + P</strong> ← اكتب <code>coverage</code> ← <strong>Show Coverage</strong> ← دوس ريلود. هيطلعلك كام في المية من الـCSS والـJS مش مستخدم.</p>
+<hr>
+<h2>⌨️ أهم اختصارات DevTools</h2>
+<p>| الاختصار (ويندوز) | الماك | بيعمل إيه |</p>
+<p>|---|---|---|</p>
+<p>| F12 / Ctrl + Shift + I | Cmd + Option + I | يفتح DevTools |</p>
+<p>| Ctrl + Shift + C | Cmd + Shift + C | تختار عنصر من الصفحة |</p>
+<p>| Ctrl + Shift + P | Cmd + Shift + P | قايمة كل الأوامر |</p>
+<p>| Ctrl + Shift + M | Cmd + Shift + M | وضع الموبايل |</p>
+<p>| Ctrl + P | Cmd + P | تفتح أي ملف في Sources |</p>
+<p>| Ctrl + L | Cmd + K | تمسح الـConsole |</p>
+<hr>
+<h2>📸 كل طرق السكرين شوت في Chrome</h2>
+<ul>
+<li><strong>عنصر واحد:</strong> كليك يمين في Elements ← <strong>Capture node screenshot</strong>.</li>
+<li><strong>الصفحة كلها:</strong> Ctrl + Shift + P ← <strong>Capture full size screenshot</strong>.</li>
+<li><strong>جزء تحدده بالماوس:</strong> Ctrl + Shift + P ← <strong>Capture area screenshot</strong>.</li>
+<li><strong>اللي باين على الشاشة بس:</strong> Ctrl + Shift + P ← <strong>Capture screenshot</strong>.</li>
+<li><strong>بمقاس موبايل:</strong> افتح وضع الموبايل الأول (Ctrl + Shift + M)، وبعدين اختار أي واحدة من اللي فوق.</li>
+</ul>
+<div class="cta"><a href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">تابعني على إنستجرام ←</a></div>
+</main>
+<script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.querySelector('code').innerText;
+navigator.clipboard.writeText(t).then(()=>{b.textContent='✓ اتنسخ';b.classList.add('ok');setTimeout(()=>{b.textContent='📋 نسخ';b.classList.remove('ok')},1800)})}));</script>
+</body>
+</html>
