@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اشتريت آيفون بجنيه؟ خلّي السيرفر يحسب السعر | ميسرة حامد</title>
+<meta name="description" content="اختبار متجرك في دقيقة، وكود الـcheckout الصح (Node وSupabase وStripe)، والكوبونات والكمية، وبرومبت للـAI.">
+<meta property="og:title" content="اشتريت آيفون بجنيه؟ خلّي السيرفر يحسب السعر">
+<meta property="og:description" content="اختبار متجرك في دقيقة، وكود الـcheckout الصح (Node وSupabase وStripe)، والكوبونات والكمية، وبرومبت للـAI.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0d0b;--card:#121815;--line:#1f2a24;--text:#eef5f0;--muted:#93a39a;--green:#22c55e;--green2:#4ade80}
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:hidden}
+main,p,li,h1,h2{overflow-wrap:anywhere}
+a.url{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+body{font-family:"Alexandria",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;
+  background-image:radial-gradient(700px 400px at 80% -10%,rgba(34,197,94,.14),transparent 70%)}
+a{color:var(--green2)}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:860px;margin:0 auto;padding:18px 20px;border-bottom:1px solid var(--line)}
+.top a{text-decoration:none;color:var(--text);font-weight:600}
+.top .back{color:var(--muted);font-size:15px}
+main{max-width:860px;margin:0 auto;padding:30px 20px 70px}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.3;font-weight:800;margin-bottom:14px}
+h2{font-size:24px;font-weight:800;margin:34px 0 12px;color:var(--green2)}
+p{margin:10px 0;color:#d7e2db}
+p.note{border-right:4px solid var(--green);background:var(--card);padding:12px 16px;border-radius:12px;color:var(--muted)}
+ol,ul{padding-right:24px;margin:10px 0}
+li{margin:8px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.92em;background:#1a221d;border:1px solid var(--line);padding:1px 7px;border-radius:7px;direction:ltr;unicode-bidi:isolate}
+.code{position:relative;margin:16px 0;border:1px solid var(--line);border-radius:16px;background:#0d120f;overflow:hidden}
+.code pre{padding:20px 18px 18px;overflow-x:auto;text-align:left}
+.code pre code{background:none;border:0;padding:0;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.copy{position:sticky;float:left;margin:10px;font:600 14px "Alexandria",sans-serif;color:#04150b;background:var(--green);border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+.copy.ok{background:var(--green2)}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0 20px}
+.grid{display:grid;gap:14px;margin-top:22px}
+.card{display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;transition:.2s}
+.card:hover{border-color:var(--green);transform:translateY(-2px)}
+.card .e{font-size:34px;width:58px;height:58px;display:grid;place-items:center;background:#1a221d;border-radius:16px;flex:none}
+.card b{display:block;font-size:19px}.card span{color:var(--muted);font-size:15px}
+.cta{margin-top:30px;text-align:center}
+.cta a{display:inline-block;background:var(--green);color:#04150b;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px}
+</style>
+</head>
+<body>
+<header class="top"><a href="../../">ميسرة حامد · Web Developer</a><a class="back" href="../../free/">🎁 كل الهدايا</a></header>
+<main>
+<h1>اشتريت آيفون بجنيه؟ 💸 خلّي السيرفر هو اللي يحسب السعر</h1>
+<p>من ريل <strong>«غلطات مواقع الـAI #٦: اشتريت آيفون بجنيه»</strong> على إنستجرام:</p>
+<p>👉 <a class="url" href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">instagram.com/misarahamed.webdeveloper</a></p>
+<p>متاجر كتير بتتعمل بالـAI (Lovable وBolt وCursor…)، ومنها اللي بيبعت <strong>السعر من المتصفح</strong> للسيرفر وقت الشراء.</p>
+<p>أي حاجة في المتصفح <strong>العميل يقدر يغيّرها</strong>: من F12، أو من الـConsole، أو بإنه يعدّل الريكويست نفسه.</p>
+<p>فلو السيرفر صدّق السعر اللي جاي من المتصفح، أي حد يقدر يشتري بالسعر اللي هو عايزه.</p>
+<p><strong>القاعدة:</strong> المتصفح يبعت <strong>إيه</strong> اللي عايز يشتريه وكام قطعة، والسيرفر هو اللي يجيب <strong>السعر</strong> من الداتابيز.</p>
+<hr>
+<h2>🧪 اختبر متجرك في دقيقة (متجرك إنت بس)</h2>
+<ol>
+<li>افتح صفحة منتج في متجرك، ودوس <strong>F12</strong>، وروح <strong>Network</strong>.</li>
+<li>حط المنتج في السلة وكمّل لحد الدفع، وبص على الريكويست اللي رايح لـ<code>checkout</code> أو <code>order</code> أو <code>payment</code>.</li>
+<li>افتحه وبص على <strong>Payload</strong>: لو لقيت فيه <code>price</code> أو <code>total</code> أو <code>amount</code>، يبقى غالبًا السيرفر بيصدّقه.</li>
+<li>للتأكيد: كليك يمين على الريكويست، واختار <strong>Copy as fetch</strong>، وغيّر السعر لـ<code>1</code>، وشغّله من الـConsole. لو الطلب اتعمل بجنيه، يبقى عندك المشكلة.</li>
+</ol>
+<p>⚠️ جرّب على مشروعك إنت بس. إنك تغيّر أسعار في موقع حد تاني حاجة مش قانونية.</p>
+<hr>
+<h2>🔒 الحل: السعر بيتحسب على السيرفر</h2>
+<p><strong>❌ الغلط:</strong></p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>// api/checkout.js
+const { productId, price } = req.body;
+await createOrder({ productId, total: price });</code></pre></div>
+<p><strong>✅ الصح (Node / Next.js API route):</strong></p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>// api/checkout.js
+const { items } = req.body; // [{ productId, qty }]
+
+let total = 0;
+for (const { productId, qty } of items) {
+  const product = await db.products.findById(productId);
+  if (!product) return res.status(400).json({ error: &#x27;منتج مش موجود&#x27; });
+  const q = Math.max(1, Math.min(10, parseInt(qty, 10) || 1));
+  total += product.price * q;
+}
+
+await createOrder({ items, total, userId: req.user.id });</code></pre></div>
+<p><strong>✅ Supabase (Edge Function أو Database Function):</strong></p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>create or replace function create_order(p_product_id uuid, p_qty int)
+returns uuid language plpgsql security definer as $$
+declare v_price numeric; v_id uuid;
+begin
+  select price into v_price from products where id = p_product_id;
+  if v_price is null then raise exception &#x27;product not found&#x27;; end if;
+  insert into orders (user_id, product_id, qty, total)
+  values (auth.uid(), p_product_id, greatest(1, least(p_qty, 10)), v_price * greatest(1, least(p_qty, 10)))
+  returning id into v_id;
+  return v_id;
+end $$;</code></pre></div>
+<p>وكمان اقفل الـinsert المباشر على جدول <code>orders</code> من المتصفح (RLS من غير Policy للـinsert)، علشان الطلب يتعمل من الـfunction دي بس.</p>
+<p><strong>✅ Stripe:</strong> ماتبعتش <code>amount</code> من المتصفح أبدًا. اعمل الـCheckout Session على السيرفر بـ<code>price</code> ID متسجّل في Stripe:</p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>const session = await stripe.checkout.sessions.create({
+  mode: &#x27;payment&#x27;,
+  line_items: [{ price: product.stripePriceId, quantity: q }],
+  success_url: `${SITE}/success`, cancel_url: `${SITE}/cart`,
+});</code></pre></div>
+<p>واعتمد الطلب من <strong>Webhook</strong> (<code>checkout.session.completed</code>)، مش من صفحة الـsuccess.</p>
+<hr>
+<h2>❌ حاجات تانية بتتغيّر من المتصفح برضه</h2>
+<ul>
+<li><strong>كوبونات الخصم:</strong> النسبة لازم تتحسب على السيرفر، مش <code>discount: 90</code> جاي من الفورم.</li>
+<li><strong>الكمية:</strong> ممكن حد يبعت <code>qty: -5</code>. اعمل حد أدنى وحد أقصى.</li>
+<li><strong>مصاريف الشحن</strong> و<strong>حالة الطلب</strong> (<code>status: "paid"</code>).</li>
+<li><strong>الـuser id:</strong> خده من الـsession على السيرفر، مش من الـbody.</li>
+</ul>
+<hr>
+<h2>🤖 برومبت تدّيه للـAI (Lovable / Cursor / Bolt)</h2>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>راجع الـcheckout في المشروع ده من ناحية الأمان:
+- أي سعر أو total أو discount أو shipping جاي من المتصفح، شيله، واحسبه على السيرفر من الداتابيز.
+- المتصفح يبعت productId والكمية بس، واعمل validation للكمية (من 1 لـ10).
+- لو فيه Stripe، اعمل Checkout Session على السيرفر بـprice ID، واعتمد الطلب من webhook.
+- خلّي الـuser id يتاخد من الـsession مش من الـrequest body.
+- اقفل الـinsert المباشر على جدول orders من المتصفح.
+- اكتبلي كل التعديلات واشرح كل واحدة في سطر.</code></pre></div>
+<p>📚 قاعدة عامة: <strong>Never trust the client</strong>. أي حاجة جاية من المتصفح اعتبرها ممكن تكون متغيّرة.</p>
+<div class="cta"><a href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">تابعني على إنستجرام ←</a></div>
+</main>
+<script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.querySelector('code').innerText;
+navigator.clipboard.writeText(t).then(()=>{b.textContent='✓ اتنسخ';b.classList.add('ok');setTimeout(()=>{b.textContent='📋 نسخ';b.classList.remove('ok')},1800)})}));</script>
+</body>
+</html>
