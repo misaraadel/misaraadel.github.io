@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الإيميل اللي موقعك بيبعته بيروح Spam؟ | ميسرة حامد</title>
+<meta name="description" content="ماتبعتش من Gmail، وSPF وDKIM وDMARC بالأمثلة، واختبار mail-tester، وخطوات Resend وGoogle Workspace وHostinger، وبرومبت للـAI.">
+<meta property="og:title" content="الإيميل اللي موقعك بيبعته بيروح Spam؟">
+<meta property="og:description" content="ماتبعتش من Gmail، وSPF وDKIM وDMARC بالأمثلة، واختبار mail-tester، وخطوات Resend وGoogle Workspace وHostinger، وبرومبت للـAI.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0d0b;--card:#121815;--line:#1f2a24;--text:#eef5f0;--muted:#93a39a;--green:#22c55e;--green2:#4ade80}
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:hidden}
+main,p,li,h1,h2{overflow-wrap:anywhere}
+a.url{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+body{font-family:"Alexandria",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;
+  background-image:radial-gradient(700px 400px at 80% -10%,rgba(34,197,94,.14),transparent 70%)}
+a{color:var(--green2)}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:860px;margin:0 auto;padding:18px 20px;border-bottom:1px solid var(--line)}
+.top a{text-decoration:none;color:var(--text);font-weight:600}
+.top .back{color:var(--muted);font-size:15px}
+main{max-width:860px;margin:0 auto;padding:30px 20px 70px}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.3;font-weight:800;margin-bottom:14px}
+h2{font-size:24px;font-weight:800;margin:34px 0 12px;color:var(--green2)}
+p{margin:10px 0;color:#d7e2db}
+p.note{border-right:4px solid var(--green);background:var(--card);padding:12px 16px;border-radius:12px;color:var(--muted)}
+ol,ul{padding-right:24px;margin:10px 0}
+li{margin:8px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.92em;background:#1a221d;border:1px solid var(--line);padding:1px 7px;border-radius:7px;direction:ltr;unicode-bidi:isolate}
+.code{position:relative;margin:16px 0;border:1px solid var(--line);border-radius:16px;background:#0d120f;overflow:hidden}
+.code pre{padding:20px 18px 18px;overflow-x:auto;text-align:left}
+.code pre code{background:none;border:0;padding:0;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.copy{position:sticky;float:left;margin:10px;font:600 14px "Alexandria",sans-serif;color:#04150b;background:var(--green);border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+.copy.ok{background:var(--green2)}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0 20px}
+.grid{display:grid;gap:14px;margin-top:22px}
+.card{display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;transition:.2s}
+.card:hover{border-color:var(--green);transform:translateY(-2px)}
+.card .e{font-size:34px;width:58px;height:58px;display:grid;place-items:center;background:#1a221d;border-radius:16px;flex:none}
+.card b{display:block;font-size:19px}.card span{color:var(--muted);font-size:15px}
+.cta{margin-top:30px;text-align:center}
+.cta a{display:inline-block;background:var(--green);color:#04150b;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px}
+</style>
+</head>
+<body>
+<header class="top"><a href="../../">ميسرة حامد · Web Developer</a><a class="back" href="../../free/">🎁 كل الهدايا</a></header>
+<main>
+<h1>الإيميل اللي موقعك بيبعته بيروح Spam؟ 📭 الـ٥ حاجات اللي الـAI نسيها</h1>
+<p>من ريل <strong>«الإيميل وصل… بس في الـSpam»</strong> على إنستجرام:</p>
+<p>👉 <a class="url" href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">instagram.com/misarahamed.webdeveloper</a></p>
+<p>الزبون ملا الفورم أو طلب أوردر، والإيميل (تأكيد، باسورد، فاتورة) <strong>وصل فعلًا… بس في الـSpam</strong>. وهو مش هيدوّر هناك، فهيفتكر إن موقعك بايظ.</p>
+<p>السبب في الغالب إن Gmail وOutlook <strong>مش قادرين يتأكدوا إن الإيميل جاي منك فعلًا</strong>. ومن ٢٠٢٤، Gmail وYahoo بقوا بيطلبوا SPF وDKIM، وDMARC كمان للي بيبعت كتير.</p>
+<p>⚠️ القيم اللي تحت أمثلة. <strong>خد القيم الحقيقية من لوحة الخدمة اللي بتبعت بيها</strong> (Resend أو Brevo أو SendGrid أو Google Workspace)، وانسخها زي ما هي.</p>
+<hr>
+<h2>1️⃣ ماتبعتش من إيميل Gmail</h2>
+<p>لو الموقع بيبعت <code>from: "yourname@gmail.com"</code> عن طريق Resend أو SMTP، فده <strong>انتحال</strong> في نظر Gmail، لإن Google عارفة إن ده مش سيرفرها.</p>
+<p><strong>الحل:</strong> ابعت من إيميل على <strong>الدومين بتاعك</strong>: <code>orders@your-site.com</code> أو <code>hello@your-site.com</code>.</p>
+<ul>
+<li>مالكش دومين؟ ده أول حاجة. الدومين بحوالي ١٠ دولار في السنة من Namecheap أو Cloudflare.</li>
+<li>ولو عايز <strong>ترد</strong> من Gmail عادي، حط <code>reply_to: "yourname@gmail.com"</code>.</li>
+</ul>
+<h2>2️⃣ SPF: مين مسموح له يبعت باسمك</h2>
+<p>سطر <strong>TXT</strong> في الـDNS. مثال لـResend (بيتحط على subdomain اسمه <code>send</code>):</p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>Type: TXT   Name: send   Value: v=spf1 include:amazonses.com ~all</code></pre></div>
+<ul>
+<li><strong>Google Workspace:</strong> <code>v=spf1 include:_spf.google.com ~all</code> على <code>@</code>.</li>
+<li>⚠️ <strong>ممنوع يكون عندك سطرين SPF على نفس الاسم.</strong> لو فيه واحد قديم، ادمجهم في سطر واحد.</li>
+</ul>
+<h2>3️⃣ DKIM: توقيع بيثبت إن الإيميل منك</h2>
+<p>سطر (TXT أو CNAME) <strong>الخدمة بتدّيهولك</strong> لما تضيف الدومين:</p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>Type: TXT   Name: resend._domainkey   Value: p=MIGfMA0GCSq... (طويل، انسخه كله)</code></pre></div>
+<p>بعد ما تضيفه، ارجع للخدمة ودوس <strong>Verify</strong>، واستنى لحد ما يبقى ✅.</p>
+<h2>4️⃣ DMARC: يعمل إيه لو حد انتحل اسمك</h2>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>Type: TXT   Name: _dmarc   Value: v=DMARC1; p=none; rua=mailto:you@your-site.com</code></pre></div>
+<ul>
+<li>ابدأ بـ<code>p=none</code> (مراقبة بس)، وبعد أسبوع لو كله تمام غيّره لـ<code>p=quarantine</code>.</li>
+</ul>
+<h2>5️⃣ اختبر نفسك: mail-tester.com</h2>
+<ol>
+<li>افتح <strong>mail-tester.com</strong>، هيدّيك إيميل غريب.</li>
+<li><strong>ابعتله من موقعك نفسه</strong> (املا الفورم أو اعمل أوردر تجريبي بالإيميل ده).</li>
+<li>ارجع ودوس <strong>Then check your score</strong>.</li>
+<li><strong>أقل من 8/10؟</strong> إيميلاتك بتروح Spam دلوقتي. الصفحة هتقولك بالظبط إيه الناقص.</li>
+</ol>
+<hr>
+<h2>⚙️ حسب الخدمة</h2>
+<ul>
+<li><strong>Resend:</strong> Domains ← Add Domain ← انسخ الـrecords (MX وSPF وDKIM) للـDNS ← Verify.</li>
+<li><strong>Brevo / SendGrid:</strong> Senders &amp; Domains ← Authenticate domain، ونفس الفكرة.</li>
+<li><strong>Google Workspace / Zoho Mail:</strong> Admin ← Authenticate email (DKIM) ← Generate ← حطه في الـDNS ← Start authentication.</li>
+<li><strong>Hostinger / cPanel (PHP mail):</strong> فعّل SPF وDKIM من <strong>Email ← DNS / Email Deliverability</strong>. والأحسن إنك <strong>ماتبعتش بـ<code>mail()</code></strong>، استخدم SMTP أو خدمة زي Resend.</li>
+<li><strong>فورم من غير باك إند (Web3Forms / Formspree):</strong> دول بيبعتولك <strong>إنت</strong> من دومينهم، فمشكلة الـSpam عندك بتبقى أقل. بس إيميلات الزباين (تأكيد وفواتير) محتاجة الخطوات اللي فوق.</li>
+</ul>
+<h2>💡 حاجات بتفرق كمان</h2>
+<ul>
+<li>عنوان الإيميل يبقى واضح، من غير «FREE!!!» ولا كلام كله كابيتال.</li>
+<li>حط <strong>نص عادي</strong> مع الـHTML، وماتعتمدش على صورة كبيرة بس.</li>
+<li>بلاش لينكات مختصرة (bit.ly)، واستخدم لينك الدومين بتاعك.</li>
+<li>أول كام يوم ماتبعتش مئات الإيميلات مرة واحدة.</li>
+</ul>
+<hr>
+<h2>🤖 برومبت تدّيه للـAI</h2>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>راجع كود إرسال الإيميلات في المشروع ده:
+- لو الـfrom إيميل Gmail أو Yahoo، غيّره لإيميل على الدومين بتاعي وخلّي reply_to هو إيميلي الشخصي.
+- قولّي أنهي خدمة بتبعت (Resend أو SMTP أو mail())، وإيه الـDNS records (SPF وDKIM وDMARC) اللي محتاج أضيفها بالظبط للخدمة دي.
+- اتأكد إن كل إيميل فيه نسخة نص عادي (text) جنب الـHTML.
+- ضيف لوج لو الإرسال فشل، وماتظهرش رسالة نجاح لليوزر غير لما الإرسال ينجح فعلًا.</code></pre></div>
+<div class="cta"><a href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">تابعني على إنستجرام ←</a></div>
+</main>
+<script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.querySelector('code').innerText;
+navigator.clipboard.writeText(t).then(()=>{b.textContent='✓ اتنسخ';b.classList.add('ok');setTimeout(()=>{b.textContent='📋 نسخ';b.classList.remove('ok')},1800)})}));</script>
+</body>
+</html>
