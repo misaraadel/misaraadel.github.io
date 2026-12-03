@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موقعك لو جاله ألف زائر مرة واحدة… هيقع؟ | ميسرة حامد</title>
+<meta name="description" content="CDN وCache وIndex وPagination وRate limit وQueue وConnection pooling بالأمثلة، وسكريبت k6 لـLoad test ببلاش، وChecklist وبرومبت للـAI.">
+<meta property="og:title" content="موقعك لو جاله ألف زائر مرة واحدة… هيقع؟">
+<meta property="og:description" content="CDN وCache وIndex وPagination وRate limit وQueue وConnection pooling بالأمثلة، وسكريبت k6 لـLoad test ببلاش، وChecklist وبرومبت للـAI.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0d0b;--card:#121815;--line:#1f2a24;--text:#eef5f0;--muted:#93a39a;--green:#22c55e;--green2:#4ade80}
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:hidden}
+main,p,li,h1,h2{overflow-wrap:anywhere}
+a.url{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+body{font-family:"Alexandria",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;
+  background-image:radial-gradient(700px 400px at 80% -10%,rgba(34,197,94,.14),transparent 70%)}
+a{color:var(--green2)}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:860px;margin:0 auto;padding:18px 20px;border-bottom:1px solid var(--line)}
+.top a{text-decoration:none;color:var(--text);font-weight:600}
+.top .back{color:var(--muted);font-size:15px}
+main{max-width:860px;margin:0 auto;padding:30px 20px 70px}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.3;font-weight:800;margin-bottom:14px}
+h2{font-size:24px;font-weight:800;margin:34px 0 12px;color:var(--green2)}
+p{margin:10px 0;color:#d7e2db}
+p.note{border-right:4px solid var(--green);background:var(--card);padding:12px 16px;border-radius:12px;color:var(--muted)}
+ol,ul{padding-right:24px;margin:10px 0}
+li{margin:8px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.92em;background:#1a221d;border:1px solid var(--line);padding:1px 7px;border-radius:7px;direction:ltr;unicode-bidi:isolate}
+.code{position:relative;margin:16px 0;border:1px solid var(--line);border-radius:16px;background:#0d120f;overflow:hidden}
+.code pre{padding:20px 18px 18px;overflow-x:auto;text-align:left}
+.code pre code{background:none;border:0;padding:0;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.copy{position:sticky;float:left;margin:10px;font:600 14px "Alexandria",sans-serif;color:#04150b;background:var(--green);border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+.copy.ok{background:var(--green2)}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0 20px}
+.grid{display:grid;gap:14px;margin-top:22px}
+.card{display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;transition:.2s}
+.card:hover{border-color:var(--green);transform:translateY(-2px)}
+.card .e{font-size:34px;width:58px;height:58px;display:grid;place-items:center;background:#1a221d;border-radius:16px;flex:none}
+.card b{display:block;font-size:19px}.card span{color:var(--muted);font-size:15px}
+.cta{margin-top:30px;text-align:center}
+.cta a{display:inline-block;background:var(--green);color:#04150b;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px}
+</style>
+</head>
+<body>
+<header class="top"><a href="../../">ميسرة حامد · Web Developer</a><a class="back" href="../../free/">🎁 كل الهدايا</a></header>
+<main>
+<h1>موقعك لو جاله ألف زائر مرة واحدة… هيقع؟ 💥 الـ٨ حاجات اللي تخليه يستحمل</h1>
+<p>من ريل <strong>«موقعك لو جاله ألف زائر مرة واحدة… هيقع»</strong> على إنستجرام:</p>
+<p>👉 <a class="url" href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">instagram.com/misarahamed.webdeveloper</a></p>
+<p>الـAI بيعمل موقع شغال كويس <strong>وانت لوحدك بتجرّبه</strong>. أول ما ييجي إعلان أو ريل يضرب، ويدخل ألف واحد في نفس الدقيقة، الموقع يبطّأ أو يطلّع <strong>500 Internal Server Error</strong>.</p>
+<p>دي الـ٨ حاجات بالترتيب. <strong>مش لازم تعمل الثمانية النهارده.</strong> ابدأ بالأسهل: ١ و٤ و٧، وبعدين الباقي.</p>
+<hr>
+<h2>1️⃣ CDN: ملفاتك من أقرب سيرفر للزائر</h2>
+<ul>
+<li>لو الموقع على <strong>Vercel</strong> أو <strong>Netlify</strong> أو <strong>Cloudflare Pages</strong>، الـCDN شغال لوحده للملفات الثابتة (الصور، CSS، JS).</li>
+<li><strong>الصور:</strong> استخدم <code>next/image</code> في Next.js، أو خدمة صور زي Cloudinary. ماترفعش صور ٥ ميجا.</li>
+<li>خلّي المتصفح يحفظ الملفات اللي مش بتتغيّر:</li>
+</ul>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>Cache-Control: public, max-age=31536000, immutable</code></pre></div>
+<h2>2️⃣ Cache: احسبها مرة… واحفظها</h2>
+<p>لو الصفحة الرئيسية بتجيب نفس المنتجات لكل الزوار، ماتسألش الداتابيز ألف مرة.</p>
+<ul>
+<li><strong>Next.js (App Router):</strong> خلّي الصفحة تتبني مرة كل دقيقة:</li>
+</ul>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>// app/page.js
+export const revalidate = 60; // ثواني</code></pre></div>
+<ul>
+<li><strong>API:</strong> الـCDN يحفظ الرد دقيقة:</li>
+</ul>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>return Response.json(data, {
+  headers: { &#x27;Cache-Control&#x27;: &#x27;s-maxage=60, stale-while-revalidate=300&#x27; },
+});</code></pre></div>
+<ul>
+<li>حاجات محسوبة وتقيلة (تقارير، أسعار): احفظها في <strong>Redis</strong> (مثلًا Upstash).</li>
+</ul>
+<h2>3️⃣ Index في الداتابيز</h2>
+<p>من غير Index، الداتابيز بتقرا <strong>كل الصفوف</strong> علشان تلاقي صف واحد.</p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>-- أي عمود بتعمل عليه WHERE أو ORDER BY كتير
+create index on users (email);
+create index on orders (user_id, created_at desc);</code></pre></div>
+<ul>
+<li>اتأكد بـ<code>explain analyze</code>: لو لقيت <strong>Seq Scan</strong> على جدول كبير، غالبًا محتاج Index.</li>
+<li>في <strong>Supabase</strong>: ادخل <strong>Database ← Query Performance</strong> وشوف أبطأ الاستعلامات.</li>
+</ul>
+<h2>4️⃣ Pagination: ماتجيبش كل حاجة مرة واحدة</h2>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>// Supabase: أول ٢٠ منتج بس
+const { data } = await supabase.from(&#x27;products&#x27;).select(&#x27;id,name,price,image&#x27;).range(0, 19);</code></pre></div>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>select id, name, price from products order by id limit 20 offset 0;</code></pre></div>
+<ul>
+<li>هات <strong>الأعمدة اللي محتاجها بس</strong>، مش <code>select *</code>.</li>
+<li>لو الجدول كبير جدًا، استخدم <strong>keyset pagination</strong> (<code>where id &gt; آخر_id limit 20</code>) بدل <code>offset</code>.</li>
+</ul>
+<h2>5️⃣ Rate limit: بوت واحد مايوقّعكش</h2>
+<p>حدّد عدد الطلبات لكل IP، والزيادة ترجع <strong>429 Too Many Requests</strong>.</p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>// npm i @upstash/ratelimit @upstash/redis
+import { Ratelimit } from &#x27;@upstash/ratelimit&#x27;;
+import { Redis } from &#x27;@upstash/redis&#x27;;
+
+const ratelimit = new Ratelimit({ redis: Redis.fromEnv(), limiter: Ratelimit.slidingWindow(20, &#x27;10 s&#x27;) });
+
+export async function POST(req) {
+  const ip = req.headers.get(&#x27;x-forwarded-for&#x27;) ?? &#x27;anon&#x27;;
+  const { success } = await ratelimit.limit(ip);
+  if (!success) return new Response(&#x27;Too Many Requests&#x27;, { status: 429 });
+  // ... باقي الكود
+}</code></pre></div>
+<ul>
+<li>أهم حاجة: <strong>الفورمز، تسجيل الدخول، وأي API بيكلّم AI أو بيبعت إيميل</strong>.</li>
+<li>وكمان فيه Rate limiting جاهز في <strong>Vercel Firewall</strong> و<strong>Cloudflare</strong>.</li>
+</ul>
+<h2>6️⃣ Queue: الإيميل والفاتورة في الخلفية</h2>
+<p>الزبون مش لازم يستنى الإيميل يتبعت والـPDF يتعمل علشان يشوف «تم الطلب».</p>
+<ul>
+<li>احفظ الطلب، ورُدّ على الزبون <strong>على طول</strong>، وابعت المهمة التقيلة لطابور (Queue).</li>
+<li>أدوات سهلة: <strong>Inngest</strong> أو <strong>Trigger.dev</strong> أو <strong>Upstash QStash</strong> أو <strong>Supabase Queues</strong>.</li>
+</ul>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>// الفكرة (Inngest مثلًا)
+await inngest.send({ name: &#x27;order/created&#x27;, data: { orderId } }); // بيرجع فورًا
+return Response.json({ ok: true });                              // الزبون شاف «تم الطلب»</code></pre></div>
+<h2>7️⃣ Connection pooling: ماتفتحش اتصال مع كل طلب</h2>
+<p>الداتابيز ليها <strong>عدد اتصالات محدود</strong>. على Vercel كل طلب ممكن يفتح اتصال جديد، فتلاقي <strong>too many connections</strong>.</p>
+<ul>
+<li><strong>Supabase:</strong> استخدم رابط الـ<strong>Pooler</strong> (Transaction mode، بورت <code>6543</code>) في الـserverless بدل الرابط المباشر.</li>
+<li><strong>Neon:</strong> استخدم الرابط اللي فيه <code>-pooler</code>.</li>
+<li><strong>Prisma مع pooler:</strong> زوّد في آخر الرابط <code>?pgbouncer=true&amp;connection_limit=1</code>.</li>
+<li>لو بتستخدم <code>supabase-js</code> بس، فهو بيكلّم API مش اتصال مباشر، فمش محتاج تعمل حاجة.</li>
+</ul>
+<h2>8️⃣ 🤯 Load test: جرّب ألف زائر وهمي قبل الحقيقيين</h2>
+<p><strong>k6</strong> مجاني ومفتوح المصدر. نزّله من k6.io واعمل ملف <code>load.js</code>:</p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>import http from &#x27;k6/http&#x27;;
+import { check, sleep } from &#x27;k6&#x27;;
+
+export const options = {
+  stages: [
+    { duration: &#x27;30s&#x27;, target: 100 },  // يطلع لـ100
+    { duration: &#x27;1m&#x27;, target: 1000 },  // يطلع لـ1000
+    { duration: &#x27;30s&#x27;, target: 0 },    // ينزل
+  ],
+};
+
+export default function () {
+  const res = http.get(&#x27;https://your-site.com/&#x27;);
+  check(res, { &#x27;status 200&#x27;: (r) =&gt; r.status === 200 });
+  sleep(1);
+}</code></pre></div>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>k6 run load.js</code></pre></div>
+<ul>
+<li>بص على <strong>http_req_failed</strong> (لازم يقرب من 0%) و<strong>p(95)</strong> (أبطأ ٥٪ من الطلبات).</li>
+<li>⚠️ <strong>جرّب على موقعك إنت بس</strong>، والأفضل على نسخة تجريبية. وخلّي بالك من الفاتورة لو الاستضافة بتحاسب على الاستخدام.</li>
+</ul>
+<hr>
+<h2>✅ Checklist سريعة</h2>
+<ul>
+<li>[ ] الصور متضغوطة وبتتبعت من CDN</li>
+<li>[ ] الصفحات اللي مش بتتغيّر كل ثانية عليها Cache</li>
+<li>[ ] Index على الأعمدة اللي بتدوّر بيها</li>
+<li>[ ] كل الليستات فيها Pagination، ومفيش <code>select *</code></li>
+<li>[ ] Rate limit على الفورمز والـAPI</li>
+<li>[ ] الإيميلات والمهام التقيلة في Queue</li>
+<li>[ ] بتستخدم رابط الـPooler للداتابيز</li>
+<li>[ ] عملت Load test واتأكدت إن الموقع واقف</li>
+</ul>
+<hr>
+<h2>🤖 برومبت تدّيه للـAI</h2>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>راجع المشروع ده علشان يستحمل 1000 زائر في نفس الوقت، وصلّح بالترتيب:
+1. الصور: استخدم next/image (أو ضغط الصور) وCache-Control طويل للملفات الثابتة.
+2. Cache: ضيف revalidate للصفحات اللي مش بتتغيّر كل ثانية، وs-maxage للـAPI المناسب.
+3. Index: طلّعلي كل الاستعلامات اللي فيها WHERE أو ORDER BY واقترح create index لكل واحد.
+4. Pagination: أي استعلام بيرجع ليستة يرجع 20 بس بالأعمدة المطلوبة، مش select *.
+5. Rate limit: ضيف rate limit لكل IP على الفورمز وتسجيل الدخول وأي API بيبعت إيميل أو بيكلّم AI، ويرجع 429.
+6. Queue: أي إيميل أو PDF أو مهمة تقيلة بعد الطلب تتعمل في الخلفية، والرد على المستخدم يبقى فوري.
+7. الداتابيز: اتأكد إننا بنستخدم رابط الـpooler في البيئة serverless.
+8. اكتبلي سكريبت k6 يطلع لـ1000 زائر في دقيقتين على الصفحة الرئيسية.
+وبعد كل خطوة قولّي إيه اللي اتغيّر وليه.</code></pre></div>
+<div class="cta"><a href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">تابعني على إنستجرام ←</a></div>
+</main>
+<script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.querySelector('code').innerText;
+navigator.clipboard.writeText(t).then(()=>{b.textContent='✓ اتنسخ';b.classList.add('ok');setTimeout(()=>{b.textContent='📋 نسخ';b.classList.remove('ok')},1800)})}));</script>
+</body>
+</html>
