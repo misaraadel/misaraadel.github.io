@@ -40,14 +40,18 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 20px}
 .card:hover{border-color:var(--green);transform:translateY(-2px)}
 .card .e{font-size:34px;width:58px;height:58px;display:grid;place-items:center;background:#1a221d;border-radius:16px;flex:none}
 .card b{display:block;font-size:19px}.card span{color:var(--muted);font-size:15px}
+.fbox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 22px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(34,197,94,.16),rgba(34,197,94,.05));border:1px solid rgba(34,197,94,.45)}
+.fbox div{flex:1;min-width:200px}.fbox b{display:block;font-size:17px}.fbox span{color:var(--muted);font-size:14px}
+.fbox a{flex:none;background:var(--green);color:#04150b;font-weight:800;text-decoration:none;padding:10px 20px;border-radius:999px;font-size:15px}
 .cta{margin-top:30px;text-align:center}
+.cta p{color:var(--muted);margin-bottom:12px}
 .cta a{display:inline-block;background:var(--green);color:#04150b;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px}
 </style>
 </head>
 <body>
 <header class="top"><a href="../../">ميسرة حامد · Web Developer</a><a class="back" href="../../free/">🎁 كل الهدايا</a></header>
 <main>
-<h1>محلّك مش طالع على خريطة جوجل؟ 📍 الـ٥ خطوات اللي تحطّك على الماب</h1>
+<h1>محلّك مش طالع على خريطة جوجل؟ 📍 الـ٥ خطوات اللي تحطّك على الماب</h1><div class="fbox"><div><b>📌 كل يوم حاجة جديدة بتوفّر عليك ساعات</b><span>تابعني علشان الهدية الجاية توصلك أول واحد</span></div><a href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">تابعني ←</a></div>
 <p>من ريل <strong>«محلّك مش طالع على خريطة جوجل؟»</strong> على إنستجرام:</p>
 <p>👉 <a class="url" href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">instagram.com/misarahamed.webdeveloper</a></p>
 <p>لما حد يكتب <strong>«مخبز قريب مني»</strong> أو <strong>«صيدلية جنبي»</strong>، جوجل بيطلّعله الخريطة وتحتها ٣ محلات. لو محلّك مش منهم، الزبون هيروح للي جنبك وانت مش هتعرف.</p>
@@ -164,7 +168,7 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 20px}
 3. اتأكد إن الاسم والعنوان والتليفون مكتوبين بنفس الشكل بالظبط في كل الموقع (الفوتر وصفحة اتصل بينا).
 4. ضيف زرار &quot;قيّمنا على جوجل&quot; بيفتح لينك الريفيو: [لينك الريفيو].
 وبعد كده قولّي أختبر الكود إزاي في Rich Results Test.</code></pre></div>
-<div class="cta"><a href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">تابعني على إنستجرام ←</a></div>
+<div class="cta"><p>عجبتك؟ فيه زيها كل يوم 👇</p><a href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">تابعني على إنستجرام ←</a></div>
 </main>
 <script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.querySelector('code').innerText;
 navigator.clipboard.writeText(t).then(()=>{b.textContent='✓ اتنسخ';b.classList.add('ok');setTimeout(()=>{b.textContent='📋 نسخ';b.classList.remove('ok')},1800)})}));</script>
