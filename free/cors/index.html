@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سؤال إنترفيو: يعني إيه CORS؟ وليه شغال في Postman ومش في موقعك؟ | ميسرة حامد</title>
+<meta name="description" content="الإجابة في ٣ جمل، وغلطة الـAI مع النجمة *، والإعداد الصح في Express وNext.js وSupabase، و٥ أسئلة متابعة، وبرومبت للـAI.">
+<meta property="og:title" content="سؤال إنترفيو: يعني إيه CORS؟ وليه شغال في Postman ومش في موقعك؟">
+<meta property="og:description" content="الإجابة في ٣ جمل، وغلطة الـAI مع النجمة *، والإعداد الصح في Express وNext.js وSupabase، و٥ أسئلة متابعة، وبرومبت للـAI.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0d0b;--card:#121815;--line:#1f2a24;--text:#eef5f0;--muted:#93a39a;--green:#22c55e;--green2:#4ade80}
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:hidden}
+main,p,li,h1,h2{overflow-wrap:anywhere}
+a.url{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+body{font-family:"Alexandria",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;
+  background-image:radial-gradient(700px 400px at 80% -10%,rgba(34,197,94,.14),transparent 70%)}
+a{color:var(--green2)}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:860px;margin:0 auto;padding:18px 20px;border-bottom:1px solid var(--line)}
+.top a{text-decoration:none;color:var(--text);font-weight:600}
+.top .back{color:var(--muted);font-size:15px}
+main{max-width:860px;margin:0 auto;padding:30px 20px 70px}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.3;font-weight:800;margin-bottom:14px}
+h2{font-size:24px;font-weight:800;margin:34px 0 12px;color:var(--green2)}
+p{margin:10px 0;color:#d7e2db}
+p.note{border-right:4px solid var(--green);background:var(--card);padding:12px 16px;border-radius:12px;color:var(--muted)}
+ol,ul{padding-right:24px;margin:10px 0}
+li{margin:8px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.92em;background:#1a221d;border:1px solid var(--line);padding:1px 7px;border-radius:7px;direction:ltr;unicode-bidi:isolate}
+.code{position:relative;margin:16px 0;border:1px solid var(--line);border-radius:16px;background:#0d120f;overflow:hidden}
+.code pre{padding:20px 18px 18px;overflow-x:auto;text-align:left}
+.code pre code{background:none;border:0;padding:0;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.copy{position:sticky;float:left;margin:10px;font:600 14px "Alexandria",sans-serif;color:#04150b;background:var(--green);border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+.copy.ok{background:var(--green2)}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0 20px}
+.grid{display:grid;gap:14px;margin-top:22px}
+.card{display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;transition:.2s}
+.card:hover{border-color:var(--green);transform:translateY(-2px)}
+.card .e{font-size:34px;width:58px;height:58px;display:grid;place-items:center;background:#1a221d;border-radius:16px;flex:none}
+.card b{display:block;font-size:19px}.card span{color:var(--muted);font-size:15px}
+.fbox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 22px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(34,197,94,.16),rgba(34,197,94,.05));border:1px solid rgba(34,197,94,.45)}
+.fbox div{flex:1;min-width:200px}.fbox b{display:block;font-size:17px}.fbox span{color:var(--muted);font-size:14px}
+.fbox a{flex:none;background:var(--green);color:#04150b;font-weight:800;text-decoration:none;padding:10px 20px;border-radius:999px;font-size:15px}
+.cta{margin-top:30px;text-align:center}
+.cta p{color:var(--muted);margin-bottom:12px}
+.cta a{display:inline-block;background:var(--green);color:#04150b;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px}
+</style>
+</head>
+<body>
+<header class="top"><a href="../../">ميسرة حامد · Web Developer</a><a class="back" href="../../free/">🎁 كل الهدايا</a></header>
+<main>
+<h1>سؤال إنترفيو 🎤 يعني إيه CORS؟ وليه الـAPI شغال في Postman ومش شغال في موقعك؟</h1><div class="fbox"><div><b>📌 كل يوم حاجة جديدة بتوفّر عليك ساعات</b><span>تابعني علشان الهدية الجاية توصلك أول واحد</span></div><a href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">تابعني ←</a></div>
+<p>من ريل <strong>«سؤال إنترفيو: يعني إيه CORS؟»</strong> على إنستجرام:</p>
+<p>👉 <a class="url" href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">instagram.com/misarahamed.webdeveloper</a></p>
+<hr>
+<h2>🎤 الإجابة في الإنترفيو (٣ جمل)</h2>
+<p class="note">CORS اختصار Cross-Origin Resource Sharing. ده نظام في <strong>المتصفح</strong> بيمنع صفحة على دومين معين إنها تقرا رد جاي من دومين تاني، <strong>إلا لو السيرفر سمح بده صراحةً</strong>.</p>
+<p class="note">السيرفر بيسمح عن طريق هيدر <code>Access-Control-Allow-Origin</code>. ولو الطلب مش بسيط (زي <code>PUT</code> أو هيدر <code>Authorization</code>)، المتصفح بيبعت الأول طلب <code>OPTIONS</code> اسمه <strong>preflight</strong> يسأل فيه.</p>
+<p class="note">وعلشان دي حماية في المتصفح بس، Postman وcurl مش بيطبّقوها. <strong>يعني CORS مش بيحمي السيرفر بتاعك</strong>. حماية السيرفر شغلة الـAuth.</p>
+<h2>🌍 يعني إيه «دومين تاني» (Origin)؟</h2>
+<p>الـOrigin = <strong>البروتوكول + الدومين + البورت</strong>. لو أي واحد فيهم اختلف، يبقى Origin تاني:</p>
+<p>| الصفحة | الـAPI | نفس الـOrigin؟ |</p>
+<p>|---|---|---|</p>
+<p>| <code>https://fino-bakery.com</code> | <code>https://fino-bakery.com/api</code> | ✅ آه، مفيش CORS أصلًا |</p>
+<p>| <code>https://fino-bakery.com</code> | <code>https://api.fino.com</code> | ❌ دومين مختلف |</p>
+<p>| <code>http://localhost:3000</code> | <code>http://localhost:8000</code> | ❌ البورت مختلف |</p>
+<p>| <code>http://fino-bakery.com</code> | <code>https://fino-bakery.com</code> | ❌ البروتوكول مختلف |</p>
+<p>💡 <strong>أسهل حل ساعات:</strong> خلّي الفرونت يكلّم API على نفس الدومين (زي <code>/api</code> في Next.js)، وساعتها مش محتاج CORS خالص.</p>
+<h2>🤖 الغلطة اللي الـAI بيعملها</h2>
+<p>لما تقوله «صلّح الـCORS error»، كتير بيكتب:</p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>Access-Control-Allow-Origin: *</code></pre></div>
+<p><strong>ليه ده غلط؟</strong></p>
+<ol>
+<li><strong><code>*</code> معناها أي موقع في الدنيا</strong> يقدر يقرا ردود الـAPI بتاعك من متصفح أي حد. ده ممكن يكون مقبول لـAPI عام مفيهوش بيانات خاصة، بس مش لـAPI فيه بيانات مستخدمين.</li>
+<li><strong>لو بتستخدم كوكيز أو تسجيل دخول</strong> (<code>credentials</code>)، المتصفح <strong>بيرفض</strong> <code>*</code> أصلًا مع <code>Access-Control-Allow-Credentials: true</code>. فالـAI يجرّب «حل» أخطر: يرجّع أي Origin يجيله زي ما هو. كده أي موقع يقدر يبعت طلبات بكوكيز المستخدم ويقرا الرد.</li>
+<li>وساعات يقترح <strong>إضافة للمتصفح</strong> أو <code>--disable-web-security</code>. ده بيشغّلها <strong>عندك إنت بس</strong>، والزبون هيفضل يشوف الإيرور.</li>
+</ol>
+<p>✅ <strong>الصح:</strong> قائمة بالدومينات بتاعتك بس (allowlist).</p>
+<h2>✅ الإعداد الصح بالكود</h2>
+<p><strong>Express:</strong></p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>import cors from &#x27;cors&#x27;;
+
+app.use(cors({
+  origin: [&#x27;https://fino-bakery.com&#x27;, &#x27;http://localhost:3000&#x27;], // دوميناتك بس
+  credentials: true, // لو بتستخدم كوكيز
+}));</code></pre></div>
+<p><strong>Next.js (Route Handler):</strong></p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>const ALLOWED = [&#x27;https://fino-bakery.com&#x27;];
+
+function corsHeaders(origin) {
+  return ALLOWED.includes(origin)
+    ? { &#x27;Access-Control-Allow-Origin&#x27;: origin, &#x27;Vary&#x27;: &#x27;Origin&#x27;,
+        &#x27;Access-Control-Allow-Methods&#x27;: &#x27;GET, POST, OPTIONS&#x27;,
+        &#x27;Access-Control-Allow-Headers&#x27;: &#x27;Content-Type, Authorization&#x27; }
+    : {};
+}
+
+export async function OPTIONS(req) {
+  return new Response(null, { status: 204, headers: corsHeaders(req.headers.get(&#x27;origin&#x27;)) });
+}
+
+export async function GET(req) {
+  return Response.json({ ok: true }, { headers: corsHeaders(req.headers.get(&#x27;origin&#x27;)) });
+}</code></pre></div>
+<p><strong>Supabase Edge Function:</strong></p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>const corsHeaders = {
+  &#x27;Access-Control-Allow-Origin&#x27;: &#x27;https://fino-bakery.com&#x27;, // بدل * اللي في أغلب الأمثلة
+  &#x27;Access-Control-Allow-Headers&#x27;: &#x27;authorization, x-client-info, apikey, content-type&#x27;,
+};
+
+Deno.serve(async (req) =&gt; {
+  if (req.method === &#x27;OPTIONS&#x27;) return new Response(&#x27;ok&#x27;, { headers: corsHeaders });
+  // ... الكود بتاعك
+  return new Response(JSON.stringify({ ok: true }), {
+    headers: { ...corsHeaders, &#x27;Content-Type&#x27;: &#x27;application/json&#x27; },
+  });
+});</code></pre></div>
+<h2>🔍 إزاي تعرف المشكلة فين؟</h2>
+<ol>
+<li>افتح <strong>DevTools ← Network</strong>، ودوّر على الطلب اللي فشل.</li>
+<li>لو فيه طلب <strong>OPTIONS</strong> فشل، يبقى السيرفر مش بيرد على الـpreflight.</li>
+<li>افتح <strong>Response Headers</strong> وشوف <code>Access-Control-Allow-Origin</code>: موجود؟ وفيه الدومين بتاعك بالظبط؟ (من غير <code>/</code> في الآخر)</li>
+</ol>
+<h2>🔥 ٥ أسئلة متابعة ممكن تتسألها</h2>
+<ol>
+<li><strong>إيه هو الـpreflight؟</strong> طلب <code>OPTIONS</code> بيبعته المتصفح قبل الطلبات «المش بسيطة» (زي <code>PUT</code> و<code>DELETE</code>، أو <code>Content-Type: application/json</code>، أو هيدر <code>Authorization</code>) علشان يسأل السيرفر الأول.</li>
+<li><strong>CORS بيحمي السيرفر؟</strong> لأ. بيحمي <strong>المستخدم</strong> في المتصفح. أي حد يقدر يكلّم الـAPI بـcurl، علشان كده لازم Auth.</li>
+<li><strong>ليه <code>*</code> مش بيشتغل مع الكوكيز؟</strong> المتصفح بيرفض الرد لو فيه <code>Access-Control-Allow-Credentials: true</code> و<code>Allow-Origin: *</code> مع بعض.</li>
+<li><strong>CORS error بيحصل على السيرفر ولا المتصفح؟</strong> الطلب غالبًا بيوصل للسيرفر عادي، والمتصفح هو اللي بيمنع الصفحة إنها تقرا الرد.</li>
+<li><strong>إيه الفرق بين CORS وCSRF؟</strong> CORS بيتحكم مين <strong>يقرا</strong> الرد. CSRF هجمة بتخلّي متصفحك <strong>يبعت</strong> طلب بكوكيزك من موقع تاني، وبيتحل بـSameSite وCSRF tokens.</li>
+</ol>
+<h2>🤖 برومبت تدّيه للـAI</h2>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>عندي CORS error. صلّحه كده:
+- ماتستخدمش Access-Control-Allow-Origin: * ولا ترجّع أي Origin يجيلك زي ما هو.
+- اعمل allowlist فيها الدومينات دي بس: [حط دوميناتك هنا + localhost للتطوير].
+- لو بستخدم كوكيز أو تسجيل دخول، فعّل credentials مع الـallowlist.
+- اتأكد إن السيرفر بيرد على طلبات OPTIONS (preflight) بالهيدرز الصح.
+- لو الفرونت والـAPI ممكن يبقوا على نفس الدومين، اقترح ده بدل CORS.
+- ماتقترحش إضافات للمتصفح ولا disable-web-security.
+اديني ملخص بكل حاجة اتغيّرت.</code></pre></div>
+<div class="cta"><p>عجبتك؟ فيه زيها كل يوم 👇</p><a href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">تابعني على إنستجرام ←</a></div>
+</main>
+<script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.querySelector('code').innerText;
+navigator.clipboard.writeText(t).then(()=>{b.textContent='✓ اتنسخ';b.classList.add('ok');setTimeout(()=>{b.textContent='📋 نسخ';b.classList.remove('ok')},1800)})}));</script>
+</body>
+</html>
