@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إعداد مخفي في Claude… نص الـInstructions بتاعي للفرونت | ميسرة حامد</title>
+<meta name="description" content="الإعداد فين بالظبط، والنص اللي أنا كاتبه تنسخه، ونسخ لـNext.js وHTML والمواقع العربي، ونفس القواعد في CLAUDE.md.">
+<meta property="og:title" content="إعداد مخفي في Claude… نص الـInstructions بتاعي للفرونت">
+<meta property="og:description" content="الإعداد فين بالظبط، والنص اللي أنا كاتبه تنسخه، ونسخ لـNext.js وHTML والمواقع العربي، ونفس القواعد في CLAUDE.md.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0d0b;--card:#121815;--line:#1f2a24;--text:#eef5f0;--muted:#93a39a;--green:#22c55e;--green2:#4ade80}
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:hidden}
+main,p,li,h1,h2{overflow-wrap:anywhere}
+a.url{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+body{font-family:"Alexandria",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;
+  background-image:radial-gradient(700px 400px at 80% -10%,rgba(34,197,94,.14),transparent 70%)}
+a{color:var(--green2)}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:860px;margin:0 auto;padding:18px 20px;border-bottom:1px solid var(--line)}
+.top a{text-decoration:none;color:var(--text);font-weight:600}
+.top .back{color:var(--muted);font-size:15px}
+main{max-width:860px;margin:0 auto;padding:30px 20px 70px}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.3;font-weight:800;margin-bottom:14px}
+h2{font-size:24px;font-weight:800;margin:34px 0 12px;color:var(--green2)}
+p{margin:10px 0;color:#d7e2db}
+p.note{border-right:4px solid var(--green);background:var(--card);padding:12px 16px;border-radius:12px;color:var(--muted)}
+ol,ul{padding-right:24px;margin:10px 0}
+li{margin:8px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.92em;background:#1a221d;border:1px solid var(--line);padding:1px 7px;border-radius:7px;direction:ltr;unicode-bidi:isolate}
+.code{position:relative;margin:16px 0;border:1px solid var(--line);border-radius:16px;background:#0d120f;overflow:hidden}
+.code pre{padding:20px 18px 18px;overflow-x:auto;text-align:left}
+.code pre code{background:none;border:0;padding:0;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.copy{position:sticky;float:left;margin:10px;font:600 14px "Alexandria",sans-serif;color:#04150b;background:var(--green);border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+.copy.ok{background:var(--green2)}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0 20px}
+.grid{display:grid;gap:14px;margin-top:22px}
+.card{display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;transition:.2s}
+.card:hover{border-color:var(--green);transform:translateY(-2px)}
+.card .e{font-size:34px;width:58px;height:58px;display:grid;place-items:center;background:#1a221d;border-radius:16px;flex:none}
+.card b{display:block;font-size:19px}.card span{color:var(--muted);font-size:15px}
+.fbox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 22px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(34,197,94,.16),rgba(34,197,94,.05));border:1px solid rgba(34,197,94,.45)}
+.fbox div{flex:1;min-width:200px}.fbox b{display:block;font-size:17px}.fbox span{color:var(--muted);font-size:14px}
+.fbox a{flex:none;background:var(--green);color:#04150b;font-weight:800;text-decoration:none;padding:10px 20px;border-radius:999px;font-size:15px}
+.cta{margin-top:30px;text-align:center}
+.cta p{color:var(--muted);margin-bottom:12px}
+.cta a{display:inline-block;background:var(--green);color:#04150b;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px}
+</style>
+</head>
+<body>
+<header class="top"><a href="../../">ميسرة حامد · Web Developer</a><a class="back" href="../../free/">🎁 كل الهدايا</a></header>
+<main>
+<h1>إعداد مخفي في Claude… محدش بيستخدمه 🤫 (نص الـInstructions بتاعي للفرونت)</h1><div class="fbox"><div><b>📌 كل يوم حاجة جديدة بتوفّر عليك ساعات</b><span>تابعني علشان الهدية الجاية توصلك أول واحد</span></div><a href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">تابعني ←</a></div>
+<p>من ريل <strong>«إعداد مخفي في Claude»</strong>:</p>
+<p>👉 إنستجرام: <a class="url" href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">instagram.com/misarahamed.webdeveloper</a></p>
+<p>👉 يوتيوب: <a class="url" href="https://www.youtube.com/@misarahamed.webdev" target="_blank" rel="noopener">youtube.com/@misarahamed.webdev</a></p>
+<hr>
+<h2>📍 الإعداد فين؟</h2>
+<p><strong>Settings ← Your Claude ← Instructions for Claude</strong></p>
+<ul>
+<li>دي تعليمات على مستوى الحساب كله، وClaude بيقراها في <strong>كل شات جديد</strong>.</li>
+<li>لو الواجهة عندك قديمة، هتلاقيها في <strong>Settings ← Account</strong> (أو Profile).</li>
+<li>المصدر: صفحة Anthropic الرسمية، <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">Understanding Claude's personalization features</a>.</li>
+</ul>
+<p><strong>الفايدة:</strong> مش هتكرر «أنا شغال React وTailwind، وابعتلي الكود كامل» في أول كل شات. وكل ما الرسايل الرايحة جاية تقل، كل ما الشغل بقى أسرع وأوفر.</p>
+<hr>
+<h2>✍️ النص اللي أنا كاتبه (انسخه وعدّل الستاك)</h2>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>I&#x27;m a frontend developer.
+Stack: React + Vite + Tailwind. No UI libraries unless I ask.
+- Keep answers short. No long explanations unless I ask &quot;why&quot;.
+- When you change code, return the full file, ready to paste.
+- Mobile first. Use semantic HTML and accessible labels.
+- If something is unclear, ask me one question before writing code.
+- Reply in Egyptian Arabic, keep code and technical terms in English.</code></pre></div>
+<p>### نسخ جاهزة لستاكات تانية</p>
+<p><strong>Next.js:</strong></p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>Stack: Next.js (App Router) + TypeScript + Tailwind.
+Use Server Components by default; add &quot;use client&quot; only when needed.</code></pre></div>
+<p><strong>HTML/CSS/JS عادي (من غير framework):</strong></p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>Stack: plain HTML, CSS and vanilla JavaScript. No frameworks, no build step.
+Put CSS in style.css and JS in script.js.</code></pre></div>
+<p><strong>بتعمل مواقع لعملاء بالعربي:</strong></p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>Sites are Arabic and right-to-left: use dir=&quot;rtl&quot;, logical CSS properties (margin-inline-start),
+an Arabic font, and keep phone numbers and prices in dir=&quot;ltr&quot;.</code></pre></div>
+<hr>
+<h2>💻 بتستخدم Claude Code؟ نفس الكلام في <code>CLAUDE.md</code></h2>
+<p>اعمل ملف اسمه <code>CLAUDE.md</code> في أول فولدر المشروع، وClaude Code هيقراه أول ما يفتح المشروع:</p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code># Project rules
+- Stack: React + Vite + Tailwind. No UI libraries unless asked.
+- Components live in src/components, one component per file.
+- Mobile first. Semantic HTML, accessible labels.
+- Run `npm run build` after changes and fix any errors.
+- Keep explanations short; return full files when editing.</code></pre></div>
+<hr>
+<h2>⚠️ ٣ حاجات متكتبهاش هناك</h2>
+<ol>
+<li><strong>أي باسورد أو API key.</strong> دي تعليمات، مش مكان أسرار.</li>
+<li><strong>تعليمات لمشروع واحد بس.</strong> دي بتتطبّق على كل الشاتات؛ حاجة مشروع معيّن حطها في <strong>Project instructions</strong> أو <code>CLAUDE.md</code>.</li>
+<li><strong>كلام طويل جدًا.</strong> ٥–٨ سطور واضحين أحسن من صفحة كاملة.</li>
+</ol>
+<hr>
+<p>🎁 هدايا تانية ببلاش: <a class="url" href="https://misaraadel.github.io/free/" target="_blank" rel="noopener">misaraadel.github.io/free</a></p>
+<div class="cta"><p>عجبتك؟ فيه زيها كل يوم 👇</p><a href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">تابعني على إنستجرام ←</a></div>
+</main>
+<script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.querySelector('code').innerText;
+navigator.clipboard.writeText(t).then(()=>{b.textContent='✓ اتنسخ';b.classList.add('ok');setTimeout(()=>{b.textContent='📋 نسخ';b.classList.remove('ok')},1800)})}));</script>
+</body>
+</html>
