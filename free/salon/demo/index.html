@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صالون فخامة | احجز موعدك أونلاين</title>
+<meta name="description" content="صالون فخامة في الرياض: الخدمات والأسعار، واحجز موعدك على واتساب في دقيقة.">
+<meta property="og:title" content="صالون فخامة ✂️ احجز موعدك أونلاين">
+<meta property="og:description" content="اختار الخدمة واليوم والساعة، والحجز يوصلنا على واتساب جاهز.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ✏️ غيّر الألوان من هنا */
+  :root { --bg: #141414; --card: #1e1b15; --line: #2f281c; --text: #f3e9d8; --accent: #d4a24c; --wa: #25d366; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Alexandria", system-ui, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 100px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 5; }
+  header b { color: var(--accent); font-size: 20px; }
+  .open { font-size: 13px; background: var(--line); padding: 4px 12px; border-radius: 99px; }
+  .hero { margin: 16px; padding: 26px 22px; border-radius: 20px; background: linear-gradient(135deg, #2a2418, #141414 70%); border: 1px solid var(--line); }
+  .hero h1 { font-size: 26px; line-height: 1.3; } .hero p { margin-top: 6px; color: var(--accent); }
+  h2 { font-size: 18px; margin: 22px 16px 10px; color: var(--accent); }
+  .svc { display: grid; gap: 10px; padding: 0 16px; }
+  .svc label { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; cursor: pointer; }
+  .svc input { width: 22px; height: 22px; accent-color: var(--accent); }
+  .svc .ic { font-size: 28px; } .svc .nm { flex: 1; } .svc small { display: block; opacity: .6; font-size: 12px; }
+  .svc .pr { background: var(--accent); color: #141414; font-weight: 800; padding: 4px 12px; border-radius: 10px; white-space: nowrap; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px; }
+  .chips button { border: 1px solid var(--line); background: var(--card); color: var(--text); padding: 9px 14px; border-radius: 12px; font: 700 14px "Alexandria"; }
+  .chips button.on { background: var(--accent); color: #141414; border-color: var(--accent); }
+  .chips button:disabled { opacity: .3; text-decoration: line-through; }
+  .name { margin: 0 16px; width: calc(100% - 32px); padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: 600 15px "Alexandria"; }
+  .ba { position: relative; margin: 0 16px; aspect-ratio: 1; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+  .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ba .after { clip-path: inset(0 0 0 50%); }
+  .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; }
+  .ba .line { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; margin-left: -2px; background: var(--accent); pointer-events: none; }
+  .ba .tag { position: absolute; top: 10px; background: rgba(0,0,0,.6); padding: 3px 10px; border-radius: 8px; font-size: 13px; }
+  .info-box { margin: 22px 16px 0; padding: 16px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); line-height: 1.9; }
+  .bar { position: fixed; left: 12px; right: 12px; bottom: 12px; display: flex; gap: 10px; }
+  .bar a, .bar button { flex: 1; height: 58px; border: 0; border-radius: 16px; font: 800 16px "Alexandria"; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+  #bookBtn { background: var(--wa); color: #05210f; } #bookBtn:disabled { opacity: .5; }
+  .map { background: #3b82f6; color: #fff; flex: .5 !important; }
+</style>
+</head>
+<body>
+<header><b id="shopName">✂️ صالون فخامة</b><span class="open">مفتوح الآن</span></header>
+<section class="hero"><h1 id="heroT">قصّتك على مزاجك</h1><p id="heroP"></p></section>
+
+<h2>١. اختار الخدمة</h2>
+<div class="svc" id="svc"></div>
+<h2>٢. اختار اليوم</h2>
+<div class="chips" id="days"></div>
+<h2>٣. اختار الساعة</h2>
+<div class="chips" id="slots"></div>
+<h2>٤. اسمك</h2>
+<input class="name" id="name" placeholder="مثلاً: عبدالله" autocomplete="name">
+
+<h2>شغلنا: قبل ← بعد</h2>
+<div class="ba"><img src="before.jpg" alt="قبل"><img class="after" id="after" src="after.jpg" alt="بعد"><div class="line" id="line"></div>
+  <span class="tag" style="right:10px">قبل</span><span class="tag" style="left:10px">بعد</span><input type="range" id="baR" min="0" max="100" value="50" aria-label="قارن قبل وبعد"></div>
+
+<section class="info-box">📍 <span id="addr"></span><br>🕑 <span id="hours"></span><br>📞 <a id="tel" style="color:inherit" dir="ltr"></a></section>
+<div class="bar">
+  <button id="bookBtn" disabled>📅 احجز على واتساب</button>
+  <a class="map" id="mapBtn" target="_blank" rel="noopener">📍 الطريق</a>
+</div>
+<script>
+/* ===================== ✏️ عدّل البيانات دي بس ===================== */
+const SHOP = {
+  name: 'صالون فخامة',
+  whatsapp: '966500000000',            // رقم الواتساب بالكود الدولي من غير + ولا صفر في الأول (مصر: 2010…)
+  phone: '+966 50 000 0000',
+  address: 'حي الملقا، الرياض',
+  hours: 'كل يوم من ٤ العصر لحد ١٢ بالليل · الجمعة من بعد العصر',
+  mapsQuery: 'صالون فخامة حي الملقا الرياض',  // أو لينك Google Maps بتاعك كامل
+  currency: 'ر.س',                    // مصر: 'ج' · الإمارات: 'د.إ'
+  days: 7,                             // كام يوم قدام يظهروا للحجز
+  slots: ['4:00 م', '5:00 م', '6:00 م', '7:00 م', '7:30 م', '8:00 م', '9:00 م', '10:00 م', '11:00 م'],
+  booked: ['5:00 م', '8:00 م'],        // ساعات محجوزة (اختياري)
+};
+const SERVICES = [
+  { ic: '✂️', name: 'قص شعر', time: '٣٠ دقيقة', price: 50 },
+  { ic: '🧔', name: 'تحديد دقن', time: '٢٠ دقيقة', price: 30 },
+  { ic: '✨', name: 'تنظيف بشرة', time: '٤٥ دقيقة', price: 120 },
+  { ic: '👦', name: 'قص أطفال', time: '٢٥ دقيقة', price: 35 },
+];
+/* =================================================================== */
+
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => `${n} ${SHOP.currency}`;
+let day = null, slot = null;
+$('heroP').textContent = SHOP.address;
+$('addr').textContent = SHOP.address; $('hours').textContent = SHOP.hours;
+$('tel').textContent = SHOP.phone; $('tel').href = 'tel:' + SHOP.phone.replace(/\s/g, '');
+$('mapBtn').href = SHOP.mapsQuery.startsWith('http') ? SHOP.mapsQuery : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(SHOP.mapsQuery);
+
+$('svc').innerHTML = SERVICES.map((s, i) => `<label><input type="checkbox" value="${i}"><span class="ic">${s.ic}</span><span class="nm">${s.name}<small>${s.time}</small></span><span class="pr">${fmt(s.price)}</span></label>`).join('');
+const dayFmt = new Intl.DateTimeFormat('ar', { weekday: 'long', day: 'numeric', month: 'numeric' });
+$('days').innerHTML = Array.from({ length: SHOP.days }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i);
+  const label = i === 0 ? 'اليوم' : i === 1 ? 'بكرة' : dayFmt.format(d); return `<button data-day="${label}">${label}</button>`; }).join('');
+$('slots').innerHTML = SHOP.slots.map((s) => `<button data-slot="${s}" ${SHOP.booked.includes(s) ? 'disabled' : ''}>${s}</button>`).join('');
+
+const chosen = () => [...document.querySelectorAll('#svc input:checked')].map((c) => SERVICES[c.value]);
+function update() {
+  const sv = chosen(), total = sv.reduce((a, s) => a + s.price, 0);
+  const ok = sv.length && day && slot;
+  $('bookBtn').disabled = !ok;
+  $('bookBtn').textContent = ok ? `📅 احجز · ${fmt(total)}` : '📅 احجز على واتساب';
+}
+document.addEventListener('click', (e) => {
+  const d = e.target.dataset.day, s = e.target.dataset.slot;
+  if (d) { day = d; document.querySelectorAll('[data-day]').forEach((b) => b.classList.toggle('on', b === e.target)); }
+  if (s) { slot = s; document.querySelectorAll('[data-slot]').forEach((b) => b.classList.toggle('on', b === e.target)); }
+  update();
+});
+$('svc').addEventListener('change', update);
+$('baR').addEventListener('input', (e) => { const v = e.target.value; $('after').style.clipPath = `inset(0 0 0 ${v}%)`; $('line').style.left = v + '%'; });
+$('bookBtn').addEventListener('click', () => {
+  const sv = chosen(), total = sv.reduce((a, s) => a + s.price, 0);
+  const msg = `✂️ حجز جديد من الموقع\nالخدمة: ${sv.map((s) => s.name).join(' + ')}\n📅 ${day} · ${slot}\n💰 الإجمالي: ${fmt(total)}\n👤 الاسم: ${$('name').value || '………'}`;
+  window.open(`https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+});
+update();
+</script>
+</body>
+</html>
