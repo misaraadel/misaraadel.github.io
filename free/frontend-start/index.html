@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ازاي تبدأ فرونت اند من الصفر… الخطة كاملة بالمشاريع | ميسرة حامد</title>
+<meta name="description" content="HTML ثم CSS ثم HTML5 وCSS3 ثم JavaScript وjQuery ثم Bootstrap وSass ثم Vue، وفي كل مرحلة مشاريع، وبعدها GitHub وVercel وFigma والبورتفوليو وإزاي تجيب عملا.">
+<meta property="og:title" content="ازاي تبدأ فرونت اند من الصفر… الخطة كاملة بالمشاريع">
+<meta property="og:description" content="HTML ثم CSS ثم HTML5 وCSS3 ثم JavaScript وjQuery ثم Bootstrap وSass ثم Vue، وفي كل مرحلة مشاريع، وبعدها GitHub وVercel وFigma والبورتفوليو وإزاي تجيب عملا.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0d0b;--card:#121815;--line:#1f2a24;--text:#eef5f0;--muted:#93a39a;--green:#22c55e;--green2:#4ade80}
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:hidden}
+main,p,li,h1,h2{overflow-wrap:anywhere}
+a.url{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+body{font-family:"Alexandria",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;
+  background-image:radial-gradient(700px 400px at 80% -10%,rgba(34,197,94,.14),transparent 70%)}
+a{color:var(--green2)}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:860px;margin:0 auto;padding:18px 20px;border-bottom:1px solid var(--line)}
+.top a{text-decoration:none;color:var(--text);font-weight:600}
+.top .back{color:var(--muted);font-size:15px}
+main{max-width:860px;margin:0 auto;padding:30px 20px 70px}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.3;font-weight:800;margin-bottom:14px}
+h2{font-size:24px;font-weight:800;margin:34px 0 12px;color:var(--green2)}
+p{margin:10px 0;color:#d7e2db}
+p.note{border-right:4px solid var(--green);background:var(--card);padding:12px 16px;border-radius:12px;color:var(--muted)}
+ol,ul{padding-right:24px;margin:10px 0}
+li{margin:8px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.92em;background:#1a221d;border:1px solid var(--line);padding:1px 7px;border-radius:7px;direction:ltr;unicode-bidi:isolate}
+.code{position:relative;margin:16px 0;border:1px solid var(--line);border-radius:16px;background:#0d120f;overflow:hidden}
+.code pre{padding:20px 18px 18px;overflow-x:auto;text-align:left}
+.code pre code{background:none;border:0;padding:0;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.copy{position:sticky;float:left;margin:10px;font:600 14px "Alexandria",sans-serif;color:#04150b;background:var(--green);border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+.copy.ok{background:var(--green2)}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0 20px}
+.grid{display:grid;gap:14px;margin-top:22px}
+.card{display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;transition:.2s}
+.card:hover{border-color:var(--green);transform:translateY(-2px)}
+.card .e{font-size:34px;width:58px;height:58px;display:grid;place-items:center;background:#1a221d;border-radius:16px;flex:none}
+.card b{display:block;font-size:19px}.card span{color:var(--muted);font-size:15px}
+.fbox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 22px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(34,197,94,.16),rgba(34,197,94,.05));border:1px solid rgba(34,197,94,.45)}
+.fbox div{flex:1;min-width:200px}.fbox b{display:block;font-size:17px}.fbox span{color:var(--muted);font-size:14px}
+.fbox a{flex:none;background:var(--green);color:#04150b;font-weight:800;text-decoration:none;padding:10px 20px;border-radius:999px;font-size:15px}
+.cta{margin-top:30px;text-align:center}
+.cta p{color:var(--muted);margin-bottom:12px}
+.cta a{display:inline-block;background:var(--green);color:#04150b;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px}
+</style>
+</head>
+<body>
+<header class="top"><a href="../../">ميسرة حامد · Web Developer</a><a class="back" href="../../free/">🎁 كل الهدايا</a></header>
+<main>
+<h1>ازاي تبدأ فرونت اند من الصفر… الخطة كاملة بالمشاريع 🗺️</h1><div class="fbox"><div><b>📌 كل يوم حاجة جديدة بتوفّر عليك ساعات</b><span>تابعني علشان الهدية الجاية توصلك أول واحد</span></div><a href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">تابعني ←</a></div>
+<p>من ريل <strong>«ازاي تبدأ فرونت اند… أوعى تبدأ بـ React»</strong> على إنستجرام:</p>
+<p>👉 <a class="url" href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">instagram.com/misarahamed.webdeveloper</a></p>
+<p class="note">الخطة دي معمولة علشان توصل لمستوى <strong>تعمل بيه مواقع لنفسك أو لعملا</strong>، مش علشان تحفظ كل حاجة.</p>
+<p class="note">القاعدة: <strong>كل مرحلة تخلص بمشروع</strong>، حتى لو بسيط. المشاريع هي اللي بتعلّمك، مش الفيديوهات.</p>
+<p class="note">لو بتذاكر ساعتين في اليوم، الخطة كلها حوالي ٤–٥ شهور.</p>
+<h2>المرحلة ١: HTML (أسبوع ١–٢)</h2>
+<ul>
+<li><strong>اتعلم:</strong> العناوين، والفقرات، واللينكات، والصور، والقوايم، والجداول، والفورم.</li>
+<li><strong>مشاريع صغيرة في النص:</strong></li>
+<li>صفحة تعريفية عنك (اسمك، صورتك، مهاراتك).</li>
+<li>صفحة وصفة أكل بالمكونات والخطوات.</li>
+<li>جدول أسعار بسيط.</li>
+</ul>
+<h2>المرحلة ٢: CSS (أسبوع ٣–٤)</h2>
+<ul>
+<li><strong>اتعلم:</strong> الألوان والخطوط، والـbox model (margin وpadding وborder)، وFlexbox، وGrid.</li>
+<li><strong>مشروع أو اتنين يجمعوا HTML وCSS:</strong></li>
+<li>Landing page لمنتج.</li>
+<li>كارت بروفايل + صفحة "تواصل معنا".</li>
+</ul>
+<h2>المرحلة ٣: HTML5 وCSS3 (أسبوع ٥–٦)</h2>
+<ul>
+<li><strong>HTML5:</strong> الـsemantic tags (header وnav وsection وfooter)، والفيديو والصوت، والفورم الجديد.</li>
+<li><strong>CSS3:</strong> الـtransitions، والـanimations، والـshadows، والـgradients، وmedia queries علشان الموبايل.</li>
+<li><strong>مشروع أو اتنين يجمعوا كل اللي فات:</strong></li>
+<li>موقع مطعم صفحة واحدة متجاوب مع الموبايل.</li>
+<li>بورتفوليو أول نسخة.</li>
+</ul>
+<h2>المرحلة ٤: أساسيات JavaScript (أسبوع ٧–١٠)</h2>
+<ul>
+<li><strong>اتعلم:</strong> المتغيرات، والـconditions، والـloops، والـfunctions، والـarrays، والـobjects.</li>
+<li><strong>الصفحة:</strong> DOM (تجيب عناصر وتغيّرها) وevents (click وsubmit).</li>
+<li><strong>حاجات بسيطة:</strong> زرار يغيّر الثيم، عدّاد، فورم بيتأكد من الإيميل.</li>
+<li><strong>مشروع:</strong> To-Do list أو آلة حاسبة أو كويز.</li>
+</ul>
+<h2>المرحلة ٥: jQuery (أسبوع ١١)</h2>
+<ul>
+<li><strong>ليه؟</strong> مواقع كتير عند العملا لسه شغالة بيه، وهتقابله في أي شغل صيانة.</li>
+<li><strong>اتعلم:</strong> selectors، وevents، وanimations، وAJAX.</li>
+<li><strong>مشروع:</strong> سلايدر صور + menu للموبايل.</li>
+</ul>
+<h2>المرحلة ٦: Bootstrap (أسبوع ١٢–١٤)</h2>
+<ul>
+<li><strong>اتعلم:</strong> الـgrid system، والـcomponents (navbar وcards وmodals وforms).</li>
+<li><strong>اعمل ٣–٤ مشاريع:</strong> موقع شركة، ولوحة تحكم (Dashboard)، وصفحة متجر، وصفحة هبوط.</li>
+<li><strong>وبعدها:</strong> هات مشاريعك القديمة وحوّلها لـBootstrap. هتشوف الفرق في السرعة.</li>
+</ul>
+<h2>المرحلة ٧: Sass (أسبوع ١٥–١٦)</h2>
+<ul>
+<li><strong>اتعلم:</strong> variables، وnesting، وmixins، وpartials.</li>
+<li><strong>مشروع كبير:</strong> موقع شركة كامل متعدد الصفحات.</li>
+<li><strong>وبعدها:</strong> حوّل مشاريعك القديمة لـSass.</li>
+</ul>
+<h2>المرحلة ٨: أساسيات Vue.js (أسبوع ١٧–١٩)</h2>
+<ul>
+<li><strong>اتعلم:</strong> الـcomponents، والـprops، والـreactive data، والـevents، وv-if وv-for.</li>
+<li><strong>مشروع:</strong> تطبيق ملاحظات أو متجر صغير بيجيب منتجات من API.</li>
+</ul>
+<h2>المرحلة ٩: الشغل الحقيقي (أسبوع ٢٠ وبعده)</h2>
+<ul>
+<li><strong>أكتر مشاريع السوق:</strong> مواقع شركات، ومطاعم وكافيهات، وعيادات، ولاندينج بيدج لمنتجات، ومتاجر صغيرة، وتعديل مواقع قديمة.</li>
+<li><strong>بورتفوليو:</strong> حط فيه أحسن ٤–٦ مشاريع، كل واحد بصورة ولينك شغال. شوف <a href="../portfolio/">برومبت البورتفوليو</a>.</li>
+<li><strong>إزاي تجيب عملا:</strong> ابدأ بمعارفك، واعمل موقع ببلاش لمحل قريب منك مقابل إنه يكتب رأيه، واعرض شغلك على LinkedIn وإنستجرام، وجرّب مستقل وخمسات.</li>
+</ul>
+<h2>المرحلة ١٠: الأدوات اللي لازم تعرفها</h2>
+<ul>
+<li><strong>السيرفرات والاستضافة:</strong> الفرق بين Shared hosting وVPS، والاستضافة المجانية للمواقع الثابتة. شوف <a href="../domain/">الدومين المجاني</a>.</li>
+<li><strong>حفظ الكود ونشر الموقع:</strong> Git، وGitHub أو GitLab، وتنشر على Vercel أو GitHub Pages وتبعت اللينك للعميل.</li>
+<li><strong>Figma:</strong> تفتح ديزاين العميل، وتاخد منه الصور (Export)، والفونت، والألوان، والمقاسات بالبكسل.</li>
+<li><strong>Stack Overflow:</strong> المكان اللي بتسأل فيه لما تقابل مشكلة تقنية. دوّر الأول، غالبًا حد سألها قبلك.</li>
+<li><strong>أدوات الـAI:</strong> Claude وChatGPT يشرحولك الكود، ويلاقوا الغلط، ويكتبوا معاك. بس <strong>افهم كل سطر قبل ما تحطه</strong>. شوف <a href="../claude-memory/">Claude بينسى؟ ٥ حاجات تخليه يفتكر</a>.</li>
+</ul>
+<hr>
+<p>📌 <strong>احفظ الصفحة دي</strong>، وارجعلها كل ما تخلص مرحلة.</p>
+<p>تابعني على إنستجرام علشان كل مرحلة ليها ريلز بالتفصيل 🔥</p>
+<div class="cta"><p>عجبتك؟ فيه زيها كل يوم 👇</p><a href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">تابعني على إنستجرام ←</a></div>
+</main>
+<script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.querySelector('code').innerText;
+navigator.clipboard.writeText(t).then(()=>{b.textContent='✓ اتنسخ';b.classList.add('ok');setTimeout(()=>{b.textContent='📋 نسخ';b.classList.remove('ok')},1800)})}));</script>
+</body>
+</html>
