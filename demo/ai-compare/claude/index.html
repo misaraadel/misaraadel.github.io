@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بيت الكشري | أصل الكشري المصري</title>
+<meta name="description" content="بيت الكشري - كشري مصري أصلي بطعم البيت. اطلع على المنيو واحجز ترابيزتك أونلاين.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#c8372d;
+    --red-dark:#9e2a22;
+    --gold:#f2b134;
+    --cream:#fff8ee;
+    --sand:#f6e9d6;
+    --ink:#2b1d16;
+    --muted:#7a6558;
+    --white:#fff;
+    --radius:20px;
+    --shadow:0 18px 40px -18px rgba(70,30,10,.35);
+    --container:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .container{width:min(100% - 40px,var(--container));margin-inline:auto}
+  section{padding:100px 0;scroll-margin-top:70px}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:14px 30px;border-radius:999px;border:0;cursor:pointer;
+    font:inherit;font-weight:700;font-size:1.05rem;
+    transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+  }
+  .btn-primary{background:var(--red);color:var(--white);box-shadow:0 12px 24px -10px rgba(200,55,45,.7)}
+  .btn-primary:hover{background:var(--red-dark);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--ink);border:2px solid rgba(43,29,22,.15)}
+  .btn-ghost:hover{border-color:var(--red);color:var(--red)}
+
+  .eyebrow{
+    display:inline-block;color:var(--red);font-weight:800;font-size:.95rem;
+    background:rgba(200,55,45,.09);padding:6px 16px;border-radius:999px;margin-bottom:14px;
+  }
+  .section-head{text-align:center;max-width:620px;margin:0 auto 56px}
+  .section-head h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:900;line-height:1.35}
+  .section-head p{color:var(--muted);margin-top:10px;font-size:1.05rem}
+
+  /* ---------- Header ---------- */
+  .header{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    transition:background .3s ease,box-shadow .3s ease,padding .3s ease;
+    padding:18px 0;
+  }
+  .header::before{
+    content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s ease;
+    background:rgba(255,248,238,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:0 6px 24px -14px rgba(0,0,0,.25);
+  }
+  .header.scrolled{padding:10px 0}
+  .header.scrolled::before{opacity:1}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.45rem}
+  .logo-mark{
+    width:46px;height:46px;border-radius:14px;background:var(--red);
+    display:grid;place-items:center;box-shadow:0 8px 18px -8px rgba(200,55,45,.8);
+  }
+  .logo span{color:var(--red)}
+  .nav-links{display:flex;align-items:center;gap:6px;list-style:none}
+  .nav-links a{padding:8px 16px;border-radius:999px;font-weight:600;transition:background .2s,color .2s}
+  .nav-links a:hover{background:rgba(200,55,45,.08);color:var(--red)}
+  .nav-cta{padding:10px 22px;font-size:.95rem}
+  .menu-toggle{
+    display:none;width:46px;height:46px;border-radius:12px;border:0;cursor:pointer;
+    background:var(--white);box-shadow:var(--shadow);position:relative;
+  }
+  .menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{
+    content:"";position:absolute;width:20px;height:2px;background:var(--ink);border-radius:2px;
+    left:50%;transform:translateX(-50%);transition:.3s;
+  }
+  .menu-toggle span{top:50%;margin-top:-1px}
+  .menu-toggle span::before{top:-6px}
+  .menu-toggle span::after{top:6px}
+  .menu-open .menu-toggle span{background:transparent}
+  .menu-open .menu-toggle span::before{top:0;transform:translateX(-50%) rotate(45deg)}
+  .menu-open .menu-toggle span::after{top:0;transform:translateX(-50%) rotate(-45deg)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;display:flex;align-items:center;padding:130px 0 80px;position:relative;
+    background:
+      radial-gradient(circle at 12% 20%,rgba(242,177,52,.28),transparent 42%),
+      radial-gradient(circle at 90% 85%,rgba(200,55,45,.14),transparent 45%),
+      var(--cream);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:50px}
+  .hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.25;margin-bottom:18px}
+  .hero h1 .hl{color:var(--red);position:relative;white-space:nowrap}
+  .hero h1 .hl::after{
+    content:"";position:absolute;inset:auto 0 6px 0;height:14px;background:var(--gold);opacity:.45;z-index:-1;border-radius:6px;
+  }
+  .hero p.lead{font-size:1.15rem;color:var(--muted);max-width:520px;margin-bottom:32px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+  .hero-stats{display:flex;gap:36px;margin-top:44px;flex-wrap:wrap}
+  .hero-stats strong{display:block;font-size:1.8rem;font-weight:900;color:var(--ink);line-height:1.2}
+  .hero-stats small{color:var(--muted);font-size:.92rem}
+  .hero-visual{position:relative;display:grid;place-items:center}
+  .hero-plate{
+    width:min(100%,500px);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,#fff 0 58%,var(--sand) 58% 100%);
+    display:grid;place-items:center;box-shadow:var(--shadow);
+    animation:float 6s ease-in-out infinite;
+  }
+  .hero-plate svg{width:82%}
+  .badge{
+    position:absolute;background:var(--white);border-radius:16px;padding:12px 18px;
+    box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;
+  }
+  .badge .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem}
+  .badge-1{top:8%;right:-2%}
+  .badge-1 .ico{background:rgba(242,177,52,.25)}
+  .badge-2{bottom:10%;left:-2%}
+  .badge-2 .ico{background:rgba(200,55,45,.12)}
+  .badge small{display:block;color:var(--muted);font-weight:600;font-size:.8rem;line-height:1.3}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(3deg)}}
+
+  /* ---------- Menu ---------- */
+  .menu{background:var(--white)}
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .dish{
+    background:var(--cream);border-radius:var(--radius);overflow:hidden;
+    border:1px solid rgba(43,29,22,.06);transition:transform .3s ease,box-shadow .3s ease;
+    display:flex;flex-direction:column;
+  }
+  .dish:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .dish-img{
+    height:180px;display:grid;place-items:center;font-size:4.6rem;position:relative;
+  }
+  .dish-tag{
+    position:absolute;top:14px;right:14px;background:var(--ink);color:var(--white);
+    font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:999px;
+  }
+  .dish-body{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+  .dish-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+  .dish h3{font-size:1.25rem;font-weight:800}
+  .price{color:var(--red);font-weight:900;font-size:1.3rem;white-space:nowrap}
+  .price small{font-size:.8rem;font-weight:700}
+  .dish p{color:var(--muted);font-size:.95rem}
+
+  /* ---------- Reviews ---------- */
+  .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .review{
+    background:var(--white);border-radius:var(--radius);padding:30px;box-shadow:0 10px 30px -20px rgba(70,30,10,.4);
+    position:relative;
+  }
+  .review::before{
+    content:"”";position:absolute;top:6px;left:22px;font-size:5rem;line-height:1;color:var(--gold);opacity:.5;font-family:Georgia,serif;
+  }
+  .stars{color:var(--gold);letter-spacing:3px;font-size:1.1rem;margin-bottom:12px}
+  .review p{margin-bottom:22px}
+  .reviewer{display:flex;align-items:center;gap:12px}
+  .avatar{
+    width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+    color:var(--white);font-weight:800;font-size:1.1rem;
+  }
+  .reviewer strong{display:block;line-height:1.3}
+  .reviewer small{color:var(--muted)}
+
+  /* ---------- Booking ---------- */
+  .booking{background:var(--ink);color:var(--white);position:relative;overflow:hidden}
+  .booking::before{
+    content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(200,55,45,.45),transparent 70%);top:-180px;left:-160px;
+  }
+  .booking-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;position:relative}
+  .booking .eyebrow{background:rgba(242,177,52,.15);color:var(--gold)}
+  .booking h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:900;line-height:1.35;margin-bottom:14px}
+  .booking-info p{color:rgba(255,255,255,.72);margin-bottom:28px}
+  .info-list{list-style:none;display:grid;gap:16px}
+  .info-list li{display:flex;align-items:center;gap:14px}
+  .info-list .ico{
+    width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.08);
+    display:grid;place-items:center;font-size:1.2rem;flex-shrink:0;
+  }
+  .info-list small{display:block;color:rgba(255,255,255,.6);line-height:1.3}
+  .form-card{background:var(--white);color:var(--ink);border-radius:26px;padding:36px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1 / -1}
+  .field label{font-weight:700;font-size:.95rem}
+  .field input,.field select,.field textarea{
+    font:inherit;font-size:1rem;padding:12px 16px;border-radius:14px;
+    border:1.5px solid #e8dccb;background:var(--cream);color:var(--ink);
+    transition:border-color .2s,box-shadow .2s;width:100%;
+  }
+  .field textarea{resize:vertical;min-height:90px}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(200,55,45,.12);
+  }
+  .field.invalid input,.field.invalid select{border-color:var(--red)}
+  .error{color:var(--red);font-size:.82rem;min-height:1em;line-height:1.3}
+  .form-card .btn{width:100%;margin-top:22px}
+  .success{
+    display:none;text-align:center;padding:30px 10px;
+  }
+  .success .check{
+    width:76px;height:76px;border-radius:50%;background:#e6f6ec;color:#1e9a52;
+    display:grid;place-items:center;font-size:2.2rem;margin:0 auto 16px;
+  }
+  .success h3{font-size:1.5rem;font-weight:900;margin-bottom:6px}
+  .success p{color:var(--muted)}
+  .form-card.done form{display:none}
+  .form-card.done .success{display:block}
+
+  /* ---------- Footer ---------- */
+  .footer{background:#1d130e;color:rgba(255,255,255,.75);padding:70px 0 26px}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+  .footer .logo{color:var(--white);margin-bottom:14px}
+  .footer h4{color:var(--white);font-size:1.1rem;margin-bottom:14px}
+  .footer ul{list-style:none;display:grid;gap:8px}
+  .footer a:hover{color:var(--gold)}
+  .socials{display:flex;gap:10px;margin-top:18px}
+  .socials a{
+    width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.08);
+    display:grid;place-items:center;transition:background .2s;
+  }
+  .socials a:hover{background:var(--red)}
+  .socials svg{width:18px;height:18px;fill:currentColor}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.1);margin-top:50px;padding-top:22px;
+    text-align:center;font-size:.9rem;color:rgba(255,255,255,.5);
+  }
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .hero-plate{animation:none}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1024px){
+    .menu-grid,.reviews-grid{grid-template-columns:repeat(2,1fr)}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:860px){
+    section{padding:72px 0}
+    .menu-toggle{display:block}
+    .nav-cta{display:none}
+    .nav-links{
+      position:fixed;top:0;right:0;height:100vh;width:min(80%,320px);
+      flex-direction:column;align-items:stretch;gap:4px;padding:100px 24px 24px;
+      background:var(--white);box-shadow:-20px 0 40px -20px rgba(0,0,0,.3);
+      transform:translateX(100%);transition:transform .35s ease;
+    }
+    .nav-links a{display:block;padding:14px 18px;font-size:1.1rem}
+    .nav-links .mobile-cta{margin-top:10px}
+    .nav-links .mobile-cta a{background:var(--red);color:var(--white);text-align:center}
+    .menu-open .nav-links{transform:none}
+    .menu-toggle{z-index:2}
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.3s;z-index:-1}
+    .menu-open .overlay{opacity:1;pointer-events:auto}
+    .hero{min-height:auto;padding-top:120px;text-align:center}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero p.lead{margin-inline:auto}
+    .hero-actions,.hero-stats{justify-content:center}
+    .hero-visual{order:-1;max-width:380px;margin-inline:auto}
+    .booking-grid{grid-template-columns:1fr;gap:40px}
+  }
+  @media (min-width:861px){.nav-links .mobile-cta{display:none}.overlay{display:none}}
+  @media (max-width:600px){
+    .menu-grid,.reviews-grid,.form-grid{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr}
+    .form-card{padding:26px 20px}
+    .badge{padding:8px 12px;font-size:.82rem}
+    .badge .ico{width:30px;height:30px;font-size:1rem}
+    .hero-stats{gap:24px}
+    .btn{padding:13px 24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="header" id="header">
+  <div class="container nav">
+    <a href="#home" class="logo" aria-label="بيت الكشري - الرئيسية">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"/></svg>
+      </span>
+      بيت <span>الكشري</span>
+    </a>
+    <nav aria-label="القائمة الرئيسية">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#menu">المنيو</a></li>
+        <li><a href="#reviews">آراء العملاء</a></li>
+        <li><a href="#booking">الحجز</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+        <li class="mobile-cta"><a href="#booking">احجز ترابيزة</a></li>
+      </ul>
+      <div class="overlay" id="overlay"></div>
+    </nav>
+    <a href="#booking" class="btn btn-primary nav-cta">احجز ترابيزة</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- ===== Hero ===== -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-text reveal">
+      <span class="eyebrow">🇪🇬 من قلب القاهرة من سنة ١٩٨٥</span>
+      <h1>طبق <span class="hl">كشري</span> بطعم البيت المصري</h1>
+      <p class="lead">رز ومكرونة وعدس وحمص، وصلصة طماطم بالخل والتوم، وبصل محمّر مقرمش… كل حاجة بتتعمل طازة كل يوم بإيدين بتحب الأكل.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-primary">احجز ترابيزة
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        </a>
+        <a href="#menu" class="btn btn-ghost">شوف المنيو</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>+٤٠</strong><small>سنة خبرة</small></div>
+        <div><strong>+٥٠ ألف</strong><small>طبق كل شهر</small></div>
+        <div><strong>٤.٩ ★</strong><small>تقييم العملاء</small></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="hero-plate">
+        <!-- Koshary bowl illustration -->
+        <svg viewBox="0 0 400 400" role="img" aria-label="طبق كشري">
+          <defs>
+            <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d9463b"/><stop offset="1" stop-color="#9e2a22"/>
+            </linearGradient>
+            <radialGradient id="sauce" cx=".5" cy=".4" r=".6">
+              <stop offset="0" stop-color="#e2553f"/><stop offset="1" stop-color="#b23224"/>
+            </radialGradient>
+          </defs>
+          <!-- steam -->
+          <g fill="none" stroke="#e7d4bd" stroke-width="8" stroke-linecap="round" opacity=".9">
+            <path d="M150 95c-14-18 14-30 0-50"><animate attributeName="opacity" values=".2;1;.2" dur="3s" repeatCount="indefinite"/></path>
+            <path d="M200 85c-14-18 14-30 0-50"><animate attributeName="opacity" values="1;.2;1" dur="3s" repeatCount="indefinite"/></path>
+            <path d="M250 95c-14-18 14-30 0-50"><animate attributeName="opacity" values=".4;1;.4" dur="3s" repeatCount="indefinite"/></path>
+          </g>
+          <!-- food mound -->
+          <ellipse cx="200" cy="200" rx="150" ry="58" fill="#e9c98f"/>
+          <path d="M60 200c10-70 270-70 280 0z" fill="#f1d9a6"/>
+          <!-- pasta -->
+          <g stroke="#f6e3b4" stroke-width="9" stroke-linecap="round">
+            <line x1="95" y1="188" x2="118" y2="176"/><line x1="128" y1="170" x2="150" y2="180"/>
+            <line x1="250" y1="172" x2="272" y2="182"/><line x1="285" y1="190" x2="305" y2="180"/>
+            <line x1="110" y1="205" x2="132" y2="198"/><line x1="268" y1="203" x2="292" y2="206"/>
+          </g>
+          <!-- lentils -->
+          <g fill="#8a5a2b">
+            <circle cx="140" cy="196" r="5"/><circle cx="165" cy="186" r="5"/><circle cx="238" cy="188" r="5"/>
+            <circle cx="262" cy="196" r="5"/><circle cx="120" cy="200" r="4"/><circle cx="282" cy="198" r="4"/>
+            <circle cx="155" cy="206" r="4"/><circle cx="248" cy="206" r="4"/>
+          </g>
+          <!-- sauce -->
+          <path d="M140 170c10-40 110-40 120 0c4 22-30 34-60 34s-64-12-60-34z" fill="url(#sauce)"/>
+          <!-- chickpeas -->
+          <g fill="#f2c56b" stroke="#d9a446" stroke-width="2">
+            <circle cx="175" cy="164" r="9"/><circle cx="212" cy="156" r="9"/><circle cx="232" cy="176" r="9"/>
+            <circle cx="190" cy="184" r="9"/><circle cx="105" cy="190" r="8"/><circle cx="298" cy="192" r="8"/>
+          </g>
+          <!-- crispy onions -->
+          <g fill="none" stroke="#6b3a17" stroke-width="5" stroke-linecap="round">
+            <path d="M160 145q8-10 16 0"/><path d="M200 138q8-10 16 0"/><path d="M228 150q8-10 16 0"/>
+            <path d="M182 172q8-10 16 0"/><path d="M212 178q8-10 16 0"/>
+          </g>
+          <!-- bowl -->
+          <path d="M40 205h320c0 90-72 150-160 150S40 295 40 205z" fill="url(#bowl)"/>
+          <ellipse cx="200" cy="205" rx="160" ry="16" fill="#b8352b"/>
+          <g fill="none" stroke="#f2b134" stroke-width="5" opacity=".85">
+            <path d="M70 250q130 40 260 0"/>
+          </g>
+          <g fill="#f2b134" opacity=".85">
+            <circle cx="120" cy="290" r="6"/><circle cx="200" cy="302" r="6"/><circle cx="280" cy="290" r="6"/>
+          </g>
+        </svg>
+      </div>
+      <div class="badge badge-1"><span class="ico">🔥</span><div>طازة كل يوم<small>بنطبخ من الفجر</small></div></div>
+      <div class="badge badge-2"><span class="ico">🛵</span><div>توصيل سريع<small>خلال ٣٠ دقيقة</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Menu ===== -->
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">المنيو</span>
+      <h2>أطباقنا اللي الناس بتيجي علشانها</h2>
+      <p>مكونات طازة، وصفات أصلية، وأسعار تناسب الكل.</p>
+    </div>
+    <div class="menu-grid">
+      <article class="dish reveal">
+        <div class="dish-img" style="background:linear-gradient(135deg,#ffe3b3,#f7c873)"><span class="dish-tag">الأكثر طلبًا</span>🍛</div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>كشري كلاسيك</h3><span class="price">٦٠ <small>ج.م</small></span></div>
+          <p>الطبق الأصلي: رز ومكرونة وعدس وحمص، مع الصلصة والدقة والبصل المحمّر.</p>
+        </div>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-img" style="background:linear-gradient(135deg,#ffd1c7,#f19a86)"><span class="dish-tag">للجعانين</span>🥘</div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>كشري جامبو</h3><span class="price">٩٠ <small>ج.م</small></span></div>
+          <p>حجم عائلي بزيادة حمص وبصل، يكفي اتنين أو واحد جعان جدًا.</p>
+        </div>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-img" style="background:linear-gradient(135deg,#f3d6c4,#d99a75)">🍖</div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>كشري باللحمة</h3><span class="price">١٣٥ <small>ج.م</small></span></div>
+          <p>كشري كلاسيك متغطي بلحمة مفرومة متسبكة بالبهارات المصري.</p>
+        </div>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-img" style="background:linear-gradient(135deg,#fff0c9,#f2c86b)"><span class="dish-tag">جديد</span>🧀</div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>طاجن مكرونة بالبشاميل</h3><span class="price">٩٥ <small>ج.م</small></span></div>
+          <p>طبقات مكرونة ولحمة مفرومة وصوص بشاميل كريمي، متحمّرة في الفرن.</p>
+        </div>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-img" style="background:linear-gradient(135deg,#f6e2c8,#e3b77c)">🥧</div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>أم علي</h3><span class="price">٥٥ <small>ج.م</small></span></div>
+          <p>رقائق عجين بالحليب والقشطة والمكسرات، طالعة سخنة من الفرن.</p>
+        </div>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-img" style="background:linear-gradient(135deg,#fdf3e3,#eed6b0)">🍮</div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>أرز باللبن</h3><span class="price">٤٠ <small>ج.م</small></span></div>
+          <p>كريمي وبارد، بالقرفة أو المكسرات أو جوز الهند… على مزاجك.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Reviews ===== -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">آراء العملاء</span>
+      <h2>بيقولوا علينا إيه؟</h2>
+      <p>كلام زبايننا هو أحسن إعلان لينا.</p>
+    </div>
+    <div class="reviews-grid">
+      <figure class="review reveal">
+        <div class="stars" aria-label="٥ نجوم">★★★★★</div>
+        <blockquote><p>أحلى كشري أكلته في حياتي بجد! الصلصة مظبوطة والبصل مقرمش، وحسيت إني بآكل أكل البيت.</p></blockquote>
+        <figcaption class="reviewer">
+          <span class="avatar" style="background:#c8372d">أ</span>
+          <div><strong>أحمد سمير</strong><small>مدينة نصر</small></div>
+        </figcaption>
+      </figure>
+      <figure class="review reveal">
+        <div class="stars" aria-label="٥ نجوم">★★★★★</div>
+        <blockquote><p>المكان نضيف جدًا والخدمة سريعة. الأطفال حبوا أم علي جدًا، وبقينا بنيجي كل جمعة.</p></blockquote>
+        <figcaption class="reviewer">
+          <span class="avatar" style="background:#e09a1f">م</span>
+          <div><strong>منى عبد الرحمن</strong><small>مصر الجديدة</small></div>
+        </figcaption>
+      </figure>
+      <figure class="review reveal">
+        <div class="stars" aria-label="٤ نجوم">★★★★☆</div>
+        <blockquote><p>الكشري باللحمة فكرة عبقرية والكمية كبيرة. حجزت أونلاين ولقيت الترابيزة جاهزة على طول.</p></blockquote>
+        <figcaption class="reviewer">
+          <span class="avatar" style="background:#2b1d16">ك</span>
+          <div><strong>كريم حسن</strong><small>المعادي</small></div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Booking ===== -->
+<section class="booking" id="booking">
+  <div class="container booking-grid">
+    <div class="booking-info reveal">
+      <span class="eyebrow">احجز ترابيزتك</span>
+      <h2>مكانك مستنيك… احجز دلوقتي</h2>
+      <p>املأ البيانات وهنكلمك نأكد الحجز في أقل من ساعة. للمجموعات الكبيرة (أكتر من ١٠ أفراد) يُفضل الاتصال بينا.</p>
+      <ul class="info-list">
+        <li><span class="ico">🕒</span><div><small>مواعيد العمل</small>يوميًا من ١١ الصبح لـ ٢ بعد نص الليل</div></li>
+        <li><span class="ico">📞</span><div><small>للحجز والاستفسار</small><a href="tel:+201000000000" dir="ltr">0100 000 0000</a></div></li>
+        <li><span class="ico">📍</span><div><small>العنوان</small>شارع التحرير، وسط البلد، القاهرة</div></li>
+      </ul>
+    </div>
+
+    <div class="form-card reveal" id="formCard">
+      <form id="bookingForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">الاسم</label>
+            <input type="text" id="name" name="name" placeholder="اسمك بالكامل" autocomplete="name" required>
+            <span class="error"></span>
+          </div>
+          <div class="field">
+            <label for="phone">رقم الموبايل</label>
+            <input type="tel" id="phone" name="phone" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right" autocomplete="tel" required>
+            <span class="error"></span>
+          </div>
+          <div class="field">
+            <label for="date">التاريخ</label>
+            <input type="date" id="date" name="date" required>
+            <span class="error"></span>
+          </div>
+          <div class="field">
+            <label for="time">الساعة</label>
+            <select id="time" name="time" required>
+              <option value="">اختار الوقت</option>
+              <option>١٢:٠٠ ظهرًا</option>
+              <option>٢:٠٠ ظهرًا</option>
+              <option>٤:٠٠ عصرًا</option>
+              <option>٦:٠٠ مساءً</option>
+              <option>٨:٠٠ مساءً</option>
+              <option>١٠:٠٠ مساءً</option>
+            </select>
+            <span class="error"></span>
+          </div>
+          <div class="field full">
+            <label for="guests">عدد الأفراد</label>
+            <select id="guests" name="guests" required>
+              <option value="">كام فرد؟</option>
+              <option value="1">فرد واحد</option>
+              <option value="2">٢ أفراد</option>
+              <option value="3">٣ أفراد</option>
+              <option value="4">٤ أفراد</option>
+              <option value="5">٥ أفراد</option>
+              <option value="6">٦ أفراد</option>
+              <option value="8">٧ - ١٠ أفراد</option>
+            </select>
+            <span class="error"></span>
+          </div>
+          <div class="field full">
+            <label for="notes">ملاحظات <small style="color:var(--muted);font-weight:600">(اختياري)</small></label>
+            <textarea id="notes" name="notes" placeholder="عيد ميلاد؟ كرسي أطفال؟ قولنا…"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">تأكيد الحجز</button>
+      </form>
+      <div class="success" role="status" aria-live="polite">
+        <div class="check">✓</div>
+        <h3>تم استلام حجزك!</h3>
+        <p id="successMsg">هنتواصل معاك قريب لتأكيد الحجز.</p>
+        <button type="button" class="btn btn-ghost" id="newBooking" style="margin-top:20px">حجز جديد</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#home" class="logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"/></svg>
+          </span>
+          بيت <span>الكشري</span>
+        </a>
+        <p>كشري مصري أصلي بطعم زمان، بنقدمه بحب من سنة ١٩٨٥.</p>
+        <div class="socials">
+          <a href="#" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M14 9h3V5h-3c-2.8 0-4 1.7-4 4.3V11H7v4h3v8h4v-8h3l1-4h-4V9.5c0-.3.2-.5.5-.5z"/></svg></a>
+          <a href="#" aria-label="إنستجرام"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21 7.6c-.1-1.6-.4-3-1.6-4.1C18.3 2.4 16.9 2 15.4 2H8.6C7 2 5.7 2.4 4.6 3.5 3.4 4.6 3 6 3 7.6v8.8c.1 1.6.4 3 1.6 4.1 1.1 1.1 2.5 1.5 4 1.5h6.8c1.6 0 3-.4 4.1-1.5 1.1-1.1 1.5-2.5 1.5-4.1V7.6zm-1.9 9.9a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.3.4s-4.1.1-5.3-.4a3.2 3.2 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.5s-.1-4.2.4-5.5a3.2 3.2 0 0 1 1.8-1.8C7.9 4.2 10.9 4.3 12 4.3s4.1-.1 5.3.4c.8.3 1.5 1 1.8 1.8.5 1.3.4 4.3.4 5.5s.1 4.2-.4 5.5z"/></svg></a>
+          <a href="#" aria-label="تيك توك"><svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.3 7.3 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#home">الرئيسية</a></li>
+          <li><a href="#menu">المنيو</a></li>
+          <li><a href="#reviews">آراء العملاء</a></li>
+          <li><a href="#booking">احجز ترابيزة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>مواعيد العمل</h4>
+        <ul>
+          <li>السبت – الخميس: ١١ص – ٢ص</li>
+          <li>الجمعة: ١م – ٢ص</li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل معانا</h4>
+        <ul>
+          <li>📍 شارع التحرير، وسط البلد</li>
+          <li>📞 <a href="tel:+201000000000" dir="ltr">0100 000 0000</a></li>
+          <li>✉️ <a href="mailto:info@example.com">info@example.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> بيت الكشري. جميع الحقوق محفوظة.</div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    const body = document.body;
+    const header = document.getElementById('header');
+    const toggle = document.getElementById('menuToggle');
+    const overlay = document.getElementById('overlay');
+
+    // Sticky header style on scroll
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 30);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Mobile menu
+    const setMenu = (open) => {
+      body.classList.toggle('menu-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+    };
+    toggle.addEventListener('click', () => setMenu(!body.classList.contains('menu-open')));
+    overlay.addEventListener('click', () => setMenu(false));
+    document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Booking form
+    const form = document.getElementById('bookingForm');
+    const card = document.getElementById('formCard');
+    const dateInput = document.getElementById('date');
+    const toISO = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    dateInput.min = toISO(new Date());
+
+    const rules = {
+      name:   v => v.trim().length >= 3 || 'من فضلك اكتب اسمك (٣ حروف على الأقل)',
+      phone:  v => /^01[0125][0-9]{8}$/.test(v.replace(/\s|-/g, '')) || 'اكتب رقم موبايل مصري صحيح (١١ رقم)',
+      date:   v => (v && v >= dateInput.min) || 'اختار تاريخ من النهارده أو بعده',
+      time:   v => !!v || 'اختار الوقت المناسب',
+      guests: v => !!v || 'اختار عدد الأفراد'
+    };
+
+    const validateField = (el) => {
+      const rule = rules[el.name];
+      if (!rule) return true;
+      const result = rule(el.value);
+      const field = el.closest('.field');
+      field.classList.toggle('invalid', result !== true);
+      field.querySelector('.error').textContent = result === true ? '' : result;
+      return result === true;
+    };
+
+    Object.keys(rules).forEach(name => {
+      const el = form.elements[name];
+      el.addEventListener('blur', () => validateField(el));
+      el.addEventListener('input', () => { if (el.closest('.field').classList.contains('invalid')) validateField(el); });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fields = Object.keys(rules).map(n => form.elements[n]);
+      const results = fields.map(validateField);
+      const firstInvalid = fields[results.indexOf(false)];
+      if (firstInvalid) { firstInvalid.focus(); return; }
+
+      const name = form.elements.name.value.trim().split(' ')[0];
+      const guestsText = form.elements.guests.selectedOptions[0].textContent;
+      const timeText = form.elements.time.value;
+      const dateText = new Date(form.elements.date.value + 'T00:00').toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+      document.getElementById('successMsg').textContent =
+        `شكرًا يا ${name}! حجزك لـ ${guestsText} يوم ${dateText} الساعة ${timeText}. هنكلمك قريب لتأكيد الحجز.`;
+      card.classList.add('done');
+      // TODO: send the booking to a backend / WhatsApp / email service here.
+    });
+
+    document.getElementById('newBooking').addEventListener('click', () => {
+      form.reset();
+      form.querySelectorAll('.field').forEach(f => { f.classList.remove('invalid'); const er = f.querySelector('.error'); if (er) er.textContent = ''; });
+      card.classList.remove('done');
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>

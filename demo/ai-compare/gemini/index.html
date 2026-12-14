@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بيت الكشري | طعم مصر الأصيل بلمسة عصرية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #fbf7f0;
+      --surface: #ffffff;
+      --ink: #1f1a17;
+      --muted: #665d55;
+      --primary: #c84b24;
+      --primary-dark: #a63a19;
+      --accent: #d99b26;
+      --border: #eadfce;
+      --shadow: 0 12px 30px rgba(31, 26, 23, 0.08);
+      --radius: 16px;
+      --container: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--container));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 247, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--ink);
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      box-shadow: 0 6px 16px rgba(200, 75, 36, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      list-style: none;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-block: 0.25rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--primary);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      font-size: 1.35rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.65rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(200, 75, 36, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 3.5rem 0 4.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(217, 155, 38, 0.16);
+      color: #966408;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+      line-height: 1.22;
+      font-weight: 800;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 1.8rem;
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .stat span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .hero-media {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 6px solid var(--surface);
+      aspect-ratio: 4 / 3;
+      background: #e9dfd1;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Section Headers */
+    section {
+      padding: 4.2rem 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    /* Menu */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .filter-btn {
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: transform 0.2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .menu-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .menu-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .price-tag {
+      background: rgba(200, 75, 36, 0.1);
+      color: var(--primary);
+      font-weight: 800;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-size: 0.95rem;
+    }
+
+    .menu-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .menu-meta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #8c6212;
+    }
+
+    /* Testimonials */
+    .reviews-section {
+      background: #f4ede2;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .stars {
+      color: var(--accent);
+      font-size: 1rem;
+      letter-spacing: 2px;
+    }
+
+    .review-card p {
+      color: var(--ink);
+      font-size: 0.97rem;
+    }
+
+    .reviewer {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .reviewer strong {
+      font-weight: 800;
+    }
+
+    .reviewer span {
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    /* Booking Form */
+    .booking-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.2rem;
+      box-shadow: var(--shadow);
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-cream);
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--ink);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .form-alert {
+      margin-top: 1.2rem;
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      background: #eaf8ee;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      font-weight: 700;
+      display: none;
+    }
+
+    .form-alert.show {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--ink);
+      color: #f5efe6;
+      padding: 3.2rem 0 1.6rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(2, 1fr);
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .site-footer h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.8rem;
+      color: var(--accent);
+    }
+
+    .site-footer p,
+    .site-footer li {
+      color: #d6cdc2;
+      font-size: 0.93rem;
+      list-style: none;
+      margin-bottom: 0.45rem;
+    }
+
+    .site-footer a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 1.4rem;
+      font-size: 0.88rem;
+      color: #b7ada0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-grid,
+      .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .menu-toggle {
+        display: grid;
+        place-items: center;
+      }
+
+      .nav-links {
+        position: absolute;
+        inset-inline: 0;
+        top: 76px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 1.25rem;
+        gap: 1rem;
+        display: none;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-grid,
+      .reviews-grid,
+      .form-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-box {
+        padding: 1.4rem;
+      }
+
+      .hero-stats {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#" class="logo" aria-label="بيت الكشري الرئيسية">
+        <span class="logo-badge">🍲</span>
+        <span>بيت الكشري</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">
+        ☰
+      </button>
+
+      <nav aria-label="التنقل الرئيسي">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#menu">المنيو</a></li>
+          <li><a href="#reviews">آراء العملاء</a></li>
+          <li><a href="#booking">احجز ترابيزة</a></li>
+          <li><a href="#footer">تواصل معنا</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">وصفات مصرية طازجة يوميًا</span>
+          <h1>الكشري المصري <span>بأصوله</span> في قعدة تفتح النفس</h1>
+          <p>
+            في <strong>بيت الكشري</strong> بنحضّر كل مكوّن من أول اليوم: عدس بجبة مفلفل، مكرونة مسلوقة بإتقان،
+            بصل مقرمش ذهبي، وصلصة طماطم متسبكة مع دقة الثوم والخل والشطة حسب مزاجك.
+          </p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-primary">احجز ترابيزة</a>
+            <a href="#menu" class="btn btn-outline">تصفح المنيو</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>+15 سنة</strong>
+              <span>خبرة في الكشري المصري</span>
+            </div>
+            <div class="stat">
+              <strong>4.9 / 5</strong>
+              <span>تقييم أكثر من 2,400 زائر</span>
+            </div>
+            <div class="stat">
+              <strong>طازج يوميًا</strong>
+              <span>صلصة ودقة بتحضير يومي</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Egyptian_food_Koshary.jpg"
+            alt="طبق كشري مصري غني بالصلصة والحمص والبصل المقرمش"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section (6 Items) -->
+    <section id="menu">
+      <div class="container">
+        <div class="section-head">
+          <h2>منيو بيت الكشري</h2>
+          <p>٦ أصناف مختارة بعناية لتناسب ذوقك، من الطبق الكلاسيكي وحتى الإضافات والحلويات الشرقية.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="تصفية أصناف المنيو">
+          <button class="filter-btn active" data-filter="all">الكل (6)</button>
+          <button class="filter-btn" data-filter="main">الأطباق الرئيسية</button>
+          <button class="filter-btn" data-filter="extras">إضافات وحلويات</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <!-- 1 -->
+          <article class="menu-card" data-category="main">
+            <div>
+              <div class="menu-top">
+                <h3>كشري كلاسيك أصلي</h3>
+                <span class="price-tag">45 ج.م</span>
+              </div>
+              <p>أرز بالشعيرية، عدس بجبة، مكرونة، حمص شام، بصل مقرمش، وصلصة طماطم غنية.</p>
+            </div>
+            <span class="menu-meta">طبق رئيسي • وسط</span>
+          </article>
+
+          <!-- 2 -->
+          <article class="menu-card" data-category="main">
+            <div>
+              <div class="menu-top">
+                <h3>كشري بيت الكشري الخاص</h3>
+                <span class="price-tag">65 ج.م</span>
+              </div>
+              <p>حجم عائلي مضاعف مع زيادة بصل مقرمش، حمص، دقة بالكمون والخل، وشطة زيت حارة.</p>
+            </div>
+            <span class="menu-meta">طبق رئيسي • الأكثر طلبًا</span>
+          </article>
+
+          <!-- 3 -->
+          <article class="menu-card" data-category="main">
+            <div>
+              <div class="menu-top">
+                <h3>طاجن كشري بالصلصة في الفرن</h3>
+                <span class="price-tag">75 ج.م</span>
+              </div>
+              <p>مخبوز في طاجن فخار بصلصة الطماطم المتبلة حتى يتشرب النكهات بالكامل.</p>
+            </div>
+            <span class="menu-meta">طبق رئيسي • طاجن فخار</span>
+          </article>
+
+          <!-- 4 -->
+          <article class="menu-card" data-category="main">
+            <div>
+              <div class="menu-top">
+                <h3>كشري كبدة إسكندراني</h3>
+                <span class="price-tag">90 ج.م</span>
+              </div>
+              <p>طبق كشري متكامل يعلوه شرائح كبدة مشوحة بالثوم والفلفل الأخضر والليمون.</p>
+            </div>
+            <span class="menu-meta">طبق رئيسي • وجبة مشبعة</span>
+          </article>
+
+          <!-- 5 -->
+          <article class="menu-card" data-category="extras">
+            <div>
+              <div class="menu-top">
+                <h3>بولة حمص شام ودقة إضافية</h3>
+                <span class="price-tag">25 ج.م</span>
+              </div>
+              <p>حمص مسلوق متبل بالكمون مع زجاجة دقة ثوم وخل وصلصة حارة جانبية.</p>
+            </div>
+            <span class="menu-meta">إضافة جانبية</span>
+          </article>
+
+          <!-- 6 -->
+          <article class="menu-card" data-category="extras">
+            <div>
+              <div class="menu-top">
+                <h3>أرز بلبن فرن بالمكسرات</h3>
+                <span class="price-tag">35 ج.م</span>
+              </div>
+              <p>أرز بلبن كريمي محمّر الوجه في الفرن ومزيّن بجوز الهند والزبيب والفول السوداني.</p>
+            </div>
+            <span class="menu-meta">تحلية شرقية</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section id="reviews" class="reviews-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>آراء عملائنا</h2>
+          <p>تجارب حقيقية لزوارنا الذين شاركونا لقمة حلوة وجلسة مريحة.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="stars" aria-label="5 نجوم من 5">★★★★★</div>
+            <p>
+              "من أحسن أطباق الكشري اللي أكلتها؛ البصل مقرمش بجد ومش شارب زيت، والصلصة والدقة مظبوطين بالملي."
+            </p>
+            <div class="reviewer">
+              <strong>محمود عبد الله</strong>
+              <span>زيارة عائلية</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-label="5 نجوم من 5">★★★★★</div>
+            <p>
+              "المكان نظيف جدًا والخدمة سريعة، وطاجن الكشري بالصلصة خطير. الأرز بلبن في الآخر قفل اليوم صح."
+            </p>
+            <div class="reviewer">
+              <strong>سارة المنشاوي</strong>
+              <span>عميلة دائمة</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-label="5 نجوم من 5">★★★★★</div>
+            <p>
+              "الأسعار مناسبة جدًا مقابل الكمية والجودة، والحجز المسبق وفر علينا وقت الانتظار يوم الجمعة."
+            </p>
+            <div class="reviewer">
+              <strong>كريم حسن</strong>
+              <span>تقييم موثّق</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section id="booking">
+      <div class="container">
+        <div class="section-head">
+          <h2>احجز ترابيزتك الآن</h2>
+          <p>اختر الموعد وعدد الأفراد وسنجهز ترابيزتك قبل وصولك.</p>
+        </div>
+
+        <div class="booking-box">
+          <form id="bookingForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="guestName">الاسم الكامل *</label>
+                <input type="text" id="guestName" name="guestName" placeholder="مثال: أحمد محمود" required />
+              </div>
+
+              <div class="form-group">
+                <label for="guestPhone">رقم الهاتف *</label>
+                <input type="tel" id="guestPhone" name="guestPhone" placeholder="010xxxxxxxx" required />
+              </div>
+
+              <div class="form-group">
+                <label for="bookingDate">التاريخ *</label>
+                <input type="date" id="bookingDate" name="bookingDate" required />
+              </div>
+
+              <div class="form-group">
+                <label for="bookingTime">الوقت *</label>
+                <select id="bookingTime" name="bookingTime" required>
+                  <option value="">اختر الموعد</option>
+                  <option value="13:00">01:00 ظهرًا</option>
+                  <option value="15:00">03:00 عصرًا</option>
+                  <option value="18:00">06:00 مساءً</option>
+                  <option value="20:30">08:30 مساءً</option>
+                  <option value="22:00">10:00 مساءً</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="guestsCount">عدد الأفراد *</label>
+                <select id="guestsCount" name="guestsCount" required>
+                  <option value="2">فردان (2)</option>
+                  <option value="4" selected>4 أفراد</option>
+                  <option value="6">6 أفراد</option>
+                  <option value="8">8 أفراد أو أكثر</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="notes">ملاحظات إضافية (اختياري)</label>
+                <textarea id="notes" name="notes" rows="3" placeholder="مثال: نفضل مكانًا هادئًا أو كرسي أطفال..."></textarea>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.4rem;">
+              <button type="submit" class="btn btn-primary" style="width: 100%;">تأكيد حجز الترابيزة</button>
+            </div>
+
+            <div class="form-alert" id="bookingAlert" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>بيت الكشري</h3>
+          <p>نقدم الكشري المصري الأصيل بمكونات مختارة وطعم ثابت يوميًا في أجواء مريحة للعائلات والأصدقاء.</p>
+        </div>
+
+        <div>
+          <h3>ساعات العمل</h3>
+          <ul>
+            <li>السبت – الخميس: 11:00 ص – 12:30 ص</li>
+            <li>الجمعة: 12:30 م – 1:00 ص</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>التواصل والعنوان</h3>
+          <ul>
+            <li>شارع المشاية السفلية، المنصورة</li>
+            <li>هاتف: <a href="tel:01000000000">01000000000</a></li>
+            <li>البريد: <a href="mailto:hello@beitkoshary.eg">hello@beitkoshary.eg</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © <span id="year"></span> بيت الكشري. جميع الحقوق محفوظة.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Navigation Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    // Menu Category Filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        menuCards.forEach((card) => {
+          const matches = filter === 'all' || card.dataset.category === filter;
+          card.style.display = matches ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Set Minimum Date to Today & Handle Booking Form
+    const bookingDateInput = document.getElementById('bookingDate');
+    const todayStr = new Date().toISOString().split('T')[0];
+    bookingDateInput.min = todayStr;
+    bookingDateInput.value = todayStr;
+
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingAlert = document.getElementById('bookingAlert');
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('guestName').value.trim();
+      const phone = document.getElementById('guestPhone').value.trim();
+      const date = bookingDateInput.value;
+      const timeSelect = document.getElementById('bookingTime');
+      const timeText = timeSelect.options[timeSelect.selectedIndex]?.text || '';
+      const guests = document.getElementById('guestsCount').value;
+
+      if (!name || !phone || !date || !timeSelect.value) {
+        bookingAlert.style.background = '#fef2f2';
+        bookingAlert.style.color = '#991b1b';
+        bookingAlert.style.borderColor = '#fecaca';
+        bookingAlert.textContent = 'من فضلك أكمل الحقول المطلوبة (الاسم، الهاتف، التاريخ، والوقت).';
+        bookingAlert.classList.add('show');
+        return;
+      }
+
+      bookingAlert.style.background = '#eaf8ee';
+      bookingAlert.style.color = '#166534';
+      bookingAlert.style.borderColor = '#bbf7d0';
+      bookingAlert.textContent = `تم استلام طلب حجزك بنجاح يا ${name}! ترابيزة لـ (${guests} أفراد) يوم ${date} الساعة ${timeText}.`;
+      bookingAlert.classList.add('show');
+      bookingForm.reset();
+      bookingDateInput.value = todayStr;
+    });
+
+    // Current Year in Footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
