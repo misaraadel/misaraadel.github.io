@@ -13,7 +13,7 @@
 :root{--bg:#0a0d0b;--card:#121815;--line:#1f2a24;--text:#eef5f0;--muted:#93a39a;--green:#22c55e;--green2:#4ade80}
 *{margin:0;padding:0;box-sizing:border-box}
 html{overflow-x:hidden}
-main,p,li,h1,h2{overflow-wrap:anywhere}
+main,p,li,h1,h2,h3{overflow-wrap:anywhere}
 a.url{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
 body{font-family:"Alexandria",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;
   background-image:radial-gradient(700px 400px at 80% -10%,rgba(34,197,94,.14),transparent 70%)}
@@ -24,6 +24,7 @@ a{color:var(--green2)}
 main{max-width:860px;margin:0 auto;padding:30px 20px 70px}
 h1{font-size:clamp(28px,6vw,42px);line-height:1.3;font-weight:800;margin-bottom:14px}
 h2{font-size:24px;font-weight:800;margin:34px 0 12px;color:var(--green2)}
+h3{font-size:19px;font-weight:800;margin:24px 0 10px}
 p{margin:10px 0;color:#d7e2db}
 p.note{border-right:4px solid var(--green);background:var(--card);padding:12px 16px;border-radius:12px;color:var(--muted)}
 ol,ul{padding-right:24px;margin:10px 0}
@@ -58,7 +59,7 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 20px}
 <h2>يعني إيه Clickjacking؟</h2>
 <p>حد بيعمل صفحة فيها موقعك جوه <code>iframe</code> <strong>شفاف</strong>، وفوقه زرار شكله بريء زي «اكسب جايزة». الزائر يدوس على الزرار، والضغطة تروح لموقعك: يمسح حسابه، أو يأكّد طلب، أو يغيّر إعداداته، من غير ما ياخد باله.</p>
 <h2>اختبر موقعك في دقيقة</h2>
-<p>### ١. الدرجة</p>
+<h3>١. الدرجة</h3>
 <ol>
 <li>افتح <a href="https://developer.mozilla.org/en-US/observatory">HTTP Observatory بتاع Mozilla</a>.</li>
 <li>اكتب الدومين بتاعك (من غير <code>https://</code>) ودوس <strong>Scan</strong>.</li>
@@ -68,7 +69,7 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 20px}
 <li>❌ <strong>X-Frame-Options</strong> أو <strong>Content Security Policy</strong> قدامهم Failed: موقعك ينفع يتحط في iframe.</li>
 <li>🎯 الهدف <strong>A</strong> أو أعلى. موقعي كان <strong>C</strong> وبقى <strong>A+</strong> بالملف اللي تحت.</li>
 </ul>
-<p>### ٢. شوفها بعينك</p>
+<h3>٢. شوفها بعينك</h3>
 <p>اعمل ملف <code>test.html</code> على جهازك وافتحه في المتصفح:</p>
 <div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>&lt;iframe src=&quot;https://YOUR-SITE.com&quot; width=&quot;800&quot; height=&quot;600&quot;&gt;&lt;/iframe&gt;</code></pre></div>
 <ul>
@@ -77,7 +78,7 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 20px}
 </ul>
 <h2>الحل: المستوى الأول (مش بيكسر حاجة)</h2>
 <p>الإعدادات دي بتقفل الـiframe وبتضيف حماية أساسية. انسخ الملف اللي يناسب الاستضافة بتاعتك.</p>
-<p>### Vercel: <code>vercel.json</code> في أول المشروع</p>
+<h3>Vercel: <code>vercel.json</code> في أول المشروع</h3>
 <div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>{
   &quot;headers&quot;: [
     {
@@ -92,18 +93,18 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 20px}
   ]
 }</code></pre></div>
 <p>لو عندك <code>vercel.json</code> أصلاً، ضيف <code>headers</code> جوه الموجود ومتعملش ملف جديد.</p>
-<p>### Netlify وCloudflare Pages: ملف <code>_headers</code> جوه فولدر الـbuild</p>
+<h3>Netlify وCloudflare Pages: ملف <code>_headers</code> جوه فولدر الـbuild</h3>
 <p>(يعني <code>public/</code> في Vite وReact، أو الفولدر اللي بيترفع)</p>
 <div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>/*
   X-Frame-Options: DENY
   Content-Security-Policy: frame-ancestors &#x27;none&#x27;
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin</code></pre></div>
-<p>### Express</p>
+<h3>Express</h3>
 <div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>npm i helmet</code></pre></div>
 <div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>import helmet from &#x27;helmet&#x27;;
 app.use(helmet()); // بيضيف الحماية دي وغيرها مرة واحدة</code></pre></div>
-<p>### GitHub Pages</p>
+<h3>GitHub Pages</h3>
 <p>للأسف مش بيسمح تضيف headers، و<code>frame-ancestors</code> مش بتشتغل من <code>&lt;meta&gt;</code>. الحل إنك تنقل الموقع على Netlify أو Cloudflare Pages (ببلاش)، أو تحط Cloudflare قدام الدومين بتاعك.</p>
 <p>ارفع التعديل، واعمل Scan تاني.</p>
 <h2>المستوى التاني: CSP كاملة (علشان A وA+)</h2>

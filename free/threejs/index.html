@@ -13,7 +13,7 @@
 :root{--bg:#0a0d0b;--card:#121815;--line:#1f2a24;--text:#eef5f0;--muted:#93a39a;--green:#22c55e;--green2:#4ade80}
 *{margin:0;padding:0;box-sizing:border-box}
 html{overflow-x:hidden}
-main,p,li,h1,h2{overflow-wrap:anywhere}
+main,p,li,h1,h2,h3{overflow-wrap:anywhere}
 a.url{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
 body{font-family:"Alexandria",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;
   background-image:radial-gradient(700px 400px at 80% -10%,rgba(34,197,94,.14),transparent 70%)}
@@ -24,6 +24,7 @@ a{color:var(--green2)}
 main{max-width:860px;margin:0 auto;padding:30px 20px 70px}
 h1{font-size:clamp(28px,6vw,42px);line-height:1.3;font-weight:800;margin-bottom:14px}
 h2{font-size:24px;font-weight:800;margin:34px 0 12px;color:var(--green2)}
+h3{font-size:19px;font-weight:800;margin:24px 0 10px}
 p{margin:10px 0;color:#d7e2db}
 p.note{border-right:4px solid var(--green);background:var(--card);padding:12px 16px;border-radius:12px;color:var(--muted)}
 ol,ul{padding-right:24px;margin:10px 0}
@@ -78,7 +79,7 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 20px}
 <li><strong>Active Theory</strong>: ستوديو شغله كله تجارب WebGL 🎬.</li>
 </ol>
 <p>   <a class="url" href="https://activetheory.net" target="_blank" rel="noopener">activetheory.net</a></p>
-<p>### وكمان ٤ مواقع تستاهل تشوفها</p>
+<h3>وكمان ٤ مواقع تستاهل تشوفها</h3>
 <ul>
 <li><strong>jesse-zhou.com</strong>: أوضة 3D متصممة بتفاصيل كتير.</li>
 <li><strong>lusion.co</strong>: استوديو بيعمل 3D وفيزيا خرافية (الموقع تقيل شوية).</li>
@@ -167,7 +168,7 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 20px}
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre></div>
-<p>### جرّب تعدّل 🧪</p>
+<h3>جرّب تعدّل 🧪</h3>
 <ul>
 <li>بدّل <code>BoxGeometry</code> بـ <code>TorusKnotGeometry(1, 0.35, 128, 32)</code> وشوف هيحصل إيه.</li>
 <li>غيّر اللون <code>#38bdf8</code> لأي لون تحبه.</li>
