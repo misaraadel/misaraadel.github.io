@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موقعك ممكن يتحط جوه موقع تاني؟ (Clickjacking) | ميسرة حامد</title>
+<meta name="description" content="اختبار درجة الأمان لموقعك في دقيقة، وملف الحماية جاهز لـVercel وNetlify وCloudflare وExpress، وبرومبت يعمل CSP كاملة.">
+<meta property="og:title" content="موقعك ممكن يتحط جوه موقع تاني؟ (Clickjacking)">
+<meta property="og:description" content="اختبار درجة الأمان لموقعك في دقيقة، وملف الحماية جاهز لـVercel وNetlify وCloudflare وExpress، وبرومبت يعمل CSP كاملة.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0d0b;--card:#121815;--line:#1f2a24;--text:#eef5f0;--muted:#93a39a;--green:#22c55e;--green2:#4ade80}
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:hidden}
+main,p,li,h1,h2{overflow-wrap:anywhere}
+a.url{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+body{font-family:"Alexandria",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;
+  background-image:radial-gradient(700px 400px at 80% -10%,rgba(34,197,94,.14),transparent 70%)}
+a{color:var(--green2)}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:860px;margin:0 auto;padding:18px 20px;border-bottom:1px solid var(--line)}
+.top a{text-decoration:none;color:var(--text);font-weight:600}
+.top .back{color:var(--muted);font-size:15px}
+main{max-width:860px;margin:0 auto;padding:30px 20px 70px}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.3;font-weight:800;margin-bottom:14px}
+h2{font-size:24px;font-weight:800;margin:34px 0 12px;color:var(--green2)}
+p{margin:10px 0;color:#d7e2db}
+p.note{border-right:4px solid var(--green);background:var(--card);padding:12px 16px;border-radius:12px;color:var(--muted)}
+ol,ul{padding-right:24px;margin:10px 0}
+li{margin:8px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.92em;background:#1a221d;border:1px solid var(--line);padding:1px 7px;border-radius:7px;direction:ltr;unicode-bidi:isolate}
+.code{position:relative;margin:16px 0;border:1px solid var(--line);border-radius:16px;background:#0d120f;overflow:hidden}
+.code pre{padding:20px 18px 18px;overflow-x:auto;text-align:left}
+.code pre code{background:none;border:0;padding:0;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.copy{position:sticky;float:left;margin:10px;font:600 14px "Alexandria",sans-serif;color:#04150b;background:var(--green);border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+.copy.ok{background:var(--green2)}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0 20px}
+.grid{display:grid;gap:14px;margin-top:22px}
+.card{display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;transition:.2s}
+.card:hover{border-color:var(--green);transform:translateY(-2px)}
+.card .e{font-size:34px;width:58px;height:58px;display:grid;place-items:center;background:#1a221d;border-radius:16px;flex:none}
+.card b{display:block;font-size:19px}.card span{color:var(--muted);font-size:15px}
+.fbox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 22px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(34,197,94,.16),rgba(34,197,94,.05));border:1px solid rgba(34,197,94,.45)}
+.fbox div{flex:1;min-width:200px}.fbox b{display:block;font-size:17px}.fbox span{color:var(--muted);font-size:14px}
+.fbox a{flex:none;background:var(--green);color:#04150b;font-weight:800;text-decoration:none;padding:10px 20px;border-radius:999px;font-size:15px}
+.cta{margin-top:30px;text-align:center}
+.cta p{color:var(--muted);margin-bottom:12px}
+.cta a{display:inline-block;background:var(--green);color:#04150b;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px}
+</style>
+</head>
+<body>
+<header class="top"><a href="../../">ميسرة حامد · Web Developer</a><a class="back" href="../../free/">🎁 كل الهدايا</a></header>
+<main>
+<h1>موقعك ممكن يتحط جوه موقع تاني؟ اختبار الأمان وملف الحماية جاهز 🛡️</h1><div class="fbox"><div><b>📌 كل يوم حاجة جديدة بتوفّر عليك ساعات</b><span>تابعني علشان الهدية الجاية توصلك أول واحد</span></div><a href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">تابعني ←</a></div>
+<p>من ريل <strong>«موقعك واخد كام في الأمان؟»</strong> على إنستجرام:</p>
+<p>👉 <a class="url" href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">instagram.com/misarahamed.webdeveloper</a></p>
+<p class="note">⚠️ جرّب الكلام ده على <strong>موقعك إنت بس</strong>.</p>
+<h2>يعني إيه Clickjacking؟</h2>
+<p>حد بيعمل صفحة فيها موقعك جوه <code>iframe</code> <strong>شفاف</strong>، وفوقه زرار شكله بريء زي «اكسب جايزة». الزائر يدوس على الزرار، والضغطة تروح لموقعك: يمسح حسابه، أو يأكّد طلب، أو يغيّر إعداداته، من غير ما ياخد باله.</p>
+<h2>اختبر موقعك في دقيقة</h2>
+<p>### ١. الدرجة</p>
+<ol>
+<li>افتح <a href="https://developer.mozilla.org/en-US/observatory">HTTP Observatory بتاع Mozilla</a>.</li>
+<li>اكتب الدومين بتاعك (من غير <code>https://</code>) ودوس <strong>Scan</strong>.</li>
+<li>انزل لجدول <strong>Scoring</strong>.</li>
+</ol>
+<ul>
+<li>❌ <strong>X-Frame-Options</strong> أو <strong>Content Security Policy</strong> قدامهم Failed: موقعك ينفع يتحط في iframe.</li>
+<li>🎯 الهدف <strong>A</strong> أو أعلى. موقعي كان <strong>C</strong> وبقى <strong>A+</strong> بالملف اللي تحت.</li>
+</ul>
+<p>### ٢. شوفها بعينك</p>
+<p>اعمل ملف <code>test.html</code> على جهازك وافتحه في المتصفح:</p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>&lt;iframe src=&quot;https://YOUR-SITE.com&quot; width=&quot;800&quot; height=&quot;600&quot;&gt;&lt;/iframe&gt;</code></pre></div>
+<ul>
+<li>❌ موقعك ظهر جوه الصفحة: مكشوف.</li>
+<li>✅ مساحة فاضية أو رسالة «refused to connect»: محمي.</li>
+</ul>
+<h2>الحل: المستوى الأول (مش بيكسر حاجة)</h2>
+<p>الإعدادات دي بتقفل الـiframe وبتضيف حماية أساسية. انسخ الملف اللي يناسب الاستضافة بتاعتك.</p>
+<p>### Vercel: <code>vercel.json</code> في أول المشروع</p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>{
+  &quot;headers&quot;: [
+    {
+      &quot;source&quot;: &quot;/(.*)&quot;,
+      &quot;headers&quot;: [
+        { &quot;key&quot;: &quot;X-Frame-Options&quot;, &quot;value&quot;: &quot;DENY&quot; },
+        { &quot;key&quot;: &quot;Content-Security-Policy&quot;, &quot;value&quot;: &quot;frame-ancestors &#x27;none&#x27;&quot; },
+        { &quot;key&quot;: &quot;X-Content-Type-Options&quot;, &quot;value&quot;: &quot;nosniff&quot; },
+        { &quot;key&quot;: &quot;Referrer-Policy&quot;, &quot;value&quot;: &quot;strict-origin-when-cross-origin&quot; }
+      ]
+    }
+  ]
+}</code></pre></div>
+<p>لو عندك <code>vercel.json</code> أصلاً، ضيف <code>headers</code> جوه الموجود ومتعملش ملف جديد.</p>
+<p>### Netlify وCloudflare Pages: ملف <code>_headers</code> جوه فولدر الـbuild</p>
+<p>(يعني <code>public/</code> في Vite وReact، أو الفولدر اللي بيترفع)</p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors &#x27;none&#x27;
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin</code></pre></div>
+<p>### Express</p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>npm i helmet</code></pre></div>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>import helmet from &#x27;helmet&#x27;;
+app.use(helmet()); // بيضيف الحماية دي وغيرها مرة واحدة</code></pre></div>
+<p>### GitHub Pages</p>
+<p>للأسف مش بيسمح تضيف headers، و<code>frame-ancestors</code> مش بتشتغل من <code>&lt;meta&gt;</code>. الحل إنك تنقل الموقع على Netlify أو Cloudflare Pages (ببلاش)، أو تحط Cloudflare قدام الدومين بتاعك.</p>
+<p>ارفع التعديل، واعمل Scan تاني.</p>
+<h2>المستوى التاني: CSP كاملة (علشان A وA+)</h2>
+<p>الـCSP الكاملة بتحدد <strong>مين بالظبط</strong> مسموح له يشغّل كود على موقعك. لو حد حقن سكريبت (XSS)، المتصفح هيرفضه.</p>
+<p>بس لازم تتظبط على موقعك، لأنها لو ناقصة هتمنع سكريبتات موقعك نفسه (Analytics، خطوط، CDN). علشان كده سيب Claude Code يعملها:</p>
+<div class="code"><button class="copy" type="button">📋 نسخ</button><pre dir="ltr"><code>عايز أضيف Content-Security-Policy كاملة للموقع ده.
+
+1. لف على كل ملفات HTML وJS وCSS، وطلّعلي كل دومين خارجي بيتحمّل منه سكريبت أو ستايل أو خط أو صورة أو fetch.
+2. لكل &lt;script&gt; مكتوب جوه الصفحة (inline)، احسب sha256 hash بتاعه. متستخدمش &#x27;unsafe-inline&#x27; في script-src.
+3. لو فيه onclick أو أي event جوه الـHTML، انقله لملف JS.
+4. اكتب الـCSP بالشكل ده كبداية:
+   default-src &#x27;self&#x27;; script-src &#x27;self&#x27; &lt;الدومينات + الهاشات&gt;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; &lt;دومينات الخطوط&gt;;
+   font-src &#x27;self&#x27; &lt;...&gt;; img-src &#x27;self&#x27; data: &lt;...&gt;; connect-src &#x27;self&#x27; &lt;...&gt;;
+   object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;
+5. حطها في ملف الإعدادات بتاع الاستضافة (vercel.json أو _headers أو helmet) جنب X-Frame-Options: DENY.
+6. قولّي أجرّب إيه: أفتح كل صفحة وأدوس على كل زرار وأشوف الـConsole مفيهوش &quot;Content Security Policy&quot;.
+
+متعدّلش حاجة قبل ما أوافق على الليستة.</code></pre></div>
+<p>💡 <strong>أمان أكتر وانت بتجرّب:</strong> ابدأ بـ<code>Content-Security-Policy-Report-Only</code> بدل <code>Content-Security-Policy</code>. المتصفح هيكتب المشاكل في الـConsole من غير ما يمنع حاجة. لما الـConsole يبقى نضيف، غيّر الاسم.</p>
+<p>⚠️ <strong>بعد ما تضيفها:</strong> أي سكريبت جديد تحطه في الموقع (Pixel، شات، Analytics) لازم تضيف الدومين بتاعه للـCSP، وإلا مش هيشتغل.</p>
+<h2>أسئلة بتتكرر</h2>
+<ul>
+<li><strong>موقعي landing page مفيهوش لوجين، يفرق؟</strong> الـClickjacking خطره الأكبر على المواقع اللي فيها حسابات وزراير بتعمل حاجة. بس الدرجة الوحشة بتبان لأي عميل أو شركة بتراجع موقعك، والحماية دي ٤ سطور.</li>
+<li><strong>عايز موقعي يتحط في iframe عند حد معيّن؟</strong> بدل <code>'none'</code> اكتب <code>frame-ancestors 'self' <a class="url" href="https://الموقع-ده.com" target="_blank" rel="noopener">الموقع-ده.com</a></code>، وشيل <code>X-Frame-Options</code>.</li>
+<li><strong>كده موقعي بقى آمن؟</strong> لأ، دي حماية من نوعين هجوم بس. لو موقعك فيه فلوس أو بيانات حساسة، خلّي متخصص يراجعه.</li>
+</ul>
+<h2>المصادر</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/observatory">MDN: HTTP Observatory</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy">MDN: Content-Security-Policy</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html">OWASP: Clickjacking Defense Cheat Sheet</a></li>
+</ul>
+<hr>
+<p>💼 <strong>عايز حد يظبطلك الحماية دي على موقعك؟</strong> ابعتلي رسالة على إنستجرام:</p>
+<p><a class="url" href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">instagram.com/misarahamed.webdeveloper</a></p>
+<div class="cta"><p>عجبتك؟ فيه زيها كل يوم 👇</p><a href="https://www.instagram.com/misarahamed.webdeveloper/" target="_blank" rel="noopener">تابعني على إنستجرام ←</a></div>
+</main>
+<script>document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.querySelector('code').innerText;
+navigator.clipboard.writeText(t).then(()=>{b.textContent='✓ اتنسخ';b.classList.add('ok');setTimeout(()=>{b.textContent='📋 نسخ';b.classList.remove('ok')},1800)})}));</script>
+</body>
+</html>
