@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منتج بيتحرك مع السكرول بـCSS بس | ميسرة حامد</title>
+<meta name="description" content="ديمو: علبة بتلف وتتنقل بين أجزاء الصفحة مع السكرول، من غير أي JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Alexandria",system-ui,sans-serif;background:#07100b;color:#eef5f0;overflow-x:hidden}
+section{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:8vh 7vw;position:relative;overflow:hidden}
+section>div{width:44%;position:relative;z-index:3}
+h1{font-size:clamp(40px,7vw,104px);font-weight:900;line-height:1.15}
+h2{font-size:clamp(30px,4.6vw,68px);font-weight:900;line-height:1.25}
+p{margin-top:16px;color:#a9bbb0;font-size:clamp(15px,1.5vw,22px);line-height:1.8}
+.s1{background:radial-gradient(circle at 50% 50%,#14532d,#07100b 62%);justify-content:center;text-align:center;align-items:flex-start}
+.s1>div{width:100%}
+.s2{background:#0b1a11}
+.s3{background:#0e2416;justify-content:flex-end}
+.s4{background:radial-gradient(circle at 50% 60%,#16a34a,#07100b 65%);justify-content:center;text-align:center;align-items:flex-end}
+.s4>div{width:100%}
+.btn{display:inline-block;margin-top:18px;background:#4ade80;color:#04150b;font-weight:800;padding:14px 30px;border-radius:99px;text-decoration:none}
+
+/* ===== الحركة كلها هنا ===== */
+.product{
+  position:fixed; z-index:2; pointer-events:none;
+  top:50%; left:50%;
+  width:var(--w); height:calc(var(--w)*1.85);
+  margin:calc(var(--w)*-.925) 0 0 calc(var(--w)*-.5);
+  --w:clamp(120px,min(17vw,27vh),260px);
+  --x:25vw;
+}
+@keyframes fly{
+  0%  {transform:translate(0,12vh) rotate(-10deg) scale(1)}
+  33% {transform:translate(calc(var(--x)*-1),0) rotate(14deg) scale(1.25)}
+  66% {transform:translate(var(--x),0) rotate(-14deg) scale(1.25)}
+  100%{transform:translate(0,-10vh) rotate(0) scale(1.1)}
+}
+@keyframes spin{to{transform:translateX(-37.5%)}}
+@supports (animation-timeline:scroll()){
+  .product{animation:fly linear both; animation-timeline:scroll(root)}
+  .label  {animation:spin linear both; animation-timeline:scroll(root)}
+}
+@supports not (animation-timeline:scroll()){.product{position:absolute;transform:translateY(12vh) rotate(-10deg)}}
+@media (prefers-reduced-motion:reduce){.product,.label{animation:none}.product{position:absolute;transform:translateY(12vh)}}
+
+/* ===== شكل العلبة ===== */
+.can{position:absolute;inset:0;border-radius:13%/7%;overflow:hidden;background:#0f7a3a;box-shadow:0 40px 70px rgba(0,0,0,.55)}
+.label{position:absolute;top:0;bottom:0;left:0;width:800%;display:flex;direction:ltr}
+.label i{flex:0 0 12.5%;display:grid;place-content:center;justify-items:center;font-style:normal;background:linear-gradient(#22c55e,#0f7a3a 70%);color:#fff}
+.label i b{font-size:calc(var(--w)*.34);font-weight:900;line-height:1;letter-spacing:-.04em}
+.label i small{font-size:calc(var(--w)*.085);margin-top:8%;letter-spacing:.2em}
+.label i:nth-child(even){background:linear-gradient(#bbf7d0,#4ade80 70%);color:#05381a}
+.can::before,.can::after{content:"";position:absolute;left:0;right:0;height:7%;z-index:2;background:linear-gradient(90deg,#54625a,#eef5f0 30%,#8a9a90 60%,#3b463f)}
+.can::before{top:0}.can::after{bottom:0}
+.shade{position:absolute;inset:0;z-index:3;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(255,255,255,.22) 26%,rgba(255,255,255,0) 45%,rgba(0,0,0,.68))}
+@media(max-width:700px){
+  section>div{width:100%}
+  .s2{align-items:flex-start}.s3{align-items:flex-start}
+  .product{z-index:4;--w:clamp(110px,18vh,170px);--x:14vw}
+  @keyframes fly{
+    0%  {transform:translate(0,12vh) rotate(-10deg) scale(1)}
+    33% {transform:translate(calc(var(--x)*-1),16vh) rotate(14deg) scale(1.2)}
+    66% {transform:translate(var(--x),16vh) rotate(-14deg) scale(1.2)}
+    100%{transform:translate(0,-10vh) rotate(0) scale(1.1)}
+  }
+}
+</style>
+</head>
+<body>
+<div class="product" aria-hidden="true"><div class="can">
+  <div class="label"><i><b>ZED</b><small>LEMON MINT</small></i><i><b>ZED</b><small>0 SUGAR</small></i><i><b>ZED</b><small>LEMON MINT</small></i><i><b>ZED</b><small>0 SUGAR</small></i><i><b>ZED</b><small>LEMON MINT</small></i><i><b>ZED</b><small>0 SUGAR</small></i><i><b>ZED</b><small>LEMON MINT</small></i><i><b>ZED</b><small>0 SUGAR</small></i></div>
+  <div class="shade"></div>
+</div></div>
+<main>
+<section class="s1"><div><h1>انزل بالراحة</h1><p>وبص على العلبة 👇</p></div></section>
+<section class="s2"><div><h2>لفّت وراحت الناحية التانية</h2><p>مفيش JavaScript في الصفحة دي خالص.</p></div></section>
+<section class="s3"><div><h2>ورجعت تاني معاك</h2><p>اطلع بالسكرول، هترجع هي كمان لورا.</p></div></section>
+<section class="s4"><div><h2>كله CSS</h2><a class="btn" href="../../free/scroll-css/">خد الكود</a></div></section>
+</main>
+</body>
+</html>
